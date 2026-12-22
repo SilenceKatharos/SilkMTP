@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 434" width="720" height="434" role="img" aria-label="Exemple jouet : 0,4 + 0,4 = 0,8, seuls les entiers sont permis. Arrondi simple : résultat 0, erreur 0,8. L’arrondi guidé transmet la première erreur au second nombre : résultat 1, erreur 0,2." font-family="-apple-system,BlinkMacSystemFont,&quot;Segoe UI&quot;,&quot;Noto Sans&quot;,Helvetica,Arial,sans-serif">
+<title>Exemple jouet : 0,4 + 0,4 = 0,8, seuls les entiers sont permis. Arrondi simple : résultat 0, erreur 0,8. L’arrondi guidé transmet la première erreur au second nombre : résultat 1, erreur 0,2.</title>
+<path d="M0 1h720" stroke="#ebebe8" stroke-width="1.5"/>
+<text x="0" y="38" font-size="25" fill="#a2a29e"><tspan font-size="28" font-weight="600" fill="#ebebe8">0,4 + 0,4 = 0,8</tspan>, seuls les entiers sont permis</text>
+<path d="M0 59h720" stroke="#43464b" stroke-width="1.5"/>
+<text x="0" y="98" font-size="28" fill="#ebebe8" font-weight="600">Arrondi simple</text>
+<rect x="0.75" y="120.75" width="64.5" height="42.5" fill="none" stroke="#686864" stroke-width="1.5"/><text x="33" y="151" font-size="27" fill="#ebebe8" text-anchor="middle">0,4</text>
+<path d="M74 142h24m-8 -7l8 7l-8 7" fill="none" stroke="#a2a29e" stroke-width="2"/>
+<rect x="106.75" y="120.75" width="46.5" height="42.5" fill="none" stroke="#ebebe8" stroke-width="1.5"/><text x="130" y="151" font-size="27" fill="#ebebe8" text-anchor="middle">0</text>
+<rect x="270.75" y="120.75" width="64.5" height="42.5" fill="none" stroke="#686864" stroke-width="1.5"/><text x="303" y="151" font-size="27" fill="#ebebe8" text-anchor="middle">0,4</text>
+<path d="M344 142h24m-8 -7l8 7l-8 7" fill="none" stroke="#a2a29e" stroke-width="2"/>
+<rect x="376.75" y="120.75" width="46.5" height="42.5" fill="none" stroke="#ebebe8" stroke-width="1.5"/><text x="400" y="151" font-size="27" fill="#ebebe8" text-anchor="middle">0</text>
+<text x="720" y="98" font-size="25" fill="#a2a29e" text-anchor="end">résultat 0, <tspan fill="#ebebe8" font-weight="700">erreur 0,8</tspan></text>
+<path d="M482 146h214" stroke="#686864" stroke-width="1.5"/>
+<path d="M482 139v14M696 139v14" stroke="#686864" stroke-width="1.5"/>
+<path d="M482 146H653.2" stroke="#686864" stroke-width="7"/>
+<path d="M653.2 131v30" stroke="#ebebe8" stroke-width="3"/>
+<circle cx="482" cy="146" r="9" fill="#686864"/>
+<text x="482" y="186" font-size="25" fill="#a2a29e" text-anchor="middle">0</text>
+<text x="653.2" y="186" font-size="25" fill="#ebebe8" text-anchor="middle">0,8</text>
+<text x="696" y="186" font-size="25" fill="#a2a29e" text-anchor="middle">1</text>
+<path d="M0 217h720" stroke="#43464b" stroke-width="1.5"/>
+<text x="0" y="256" font-size="28" fill="#ebebe8" font-weight="600">Arrondi guidé</text>
+<rect x="0.75" y="278.75" width="64.5" height="42.5" fill="none" stroke="#686864" stroke-width="1.5"/><text x="33" y="309" font-size="27" fill="#ebebe8" text-anchor="middle">0,4</text>
+<path d="M74 300h24m-8 -7l8 7l-8 7" fill="none" stroke="#a2a29e" stroke-width="2"/>
+<rect x="106" y="278" width="48" height="44" fill="#66ab8b"/><text x="130" y="309" font-size="27" fill="#0d1117" font-weight="600" text-anchor="middle">0</text>
+<rect x="196.75" y="278.75" width="138.5" height="42.5" fill="none" stroke="#686864" stroke-width="1.5"/><text x="266" y="309" font-size="27" fill="#ebebe8" text-anchor="middle">0,4 + 0,4</text>
+<path d="M344 300h24m-8 -7l8 7l-8 7" fill="none" stroke="#a2a29e" stroke-width="2"/>
+<rect x="376" y="278" width="48" height="44" fill="#66ab8b"/><text x="400" y="309" font-size="27" fill="#0d1117" font-weight="600" text-anchor="middle">1</text>
+<path d="M130 326v14h176v-9m-7 7l7 -8l7 8" fill="none" stroke="#66ab8b" stroke-width="2"/>
+<text x="218" y="368" font-size="25" fill="#ebebe8" text-anchor="middle">erreur transmise</text>
+<text x="720" y="256" font-size="25" fill="#a2a29e" text-anchor="end">résultat 1, <tspan fill="#ebebe8" font-weight="700">erreur 0,2</tspan></text>
+<path d="M482 304h214" stroke="#686864" stroke-width="1.5"/>
+<path d="M482 297v14M696 297v14" stroke="#686864" stroke-width="1.5"/>
+<path d="M653.2 304H696" stroke="#66ab8b" stroke-width="7"/>
+<path d="M653.2 289v30" stroke="#ebebe8" stroke-width="3"/>
+<circle cx="696" cy="304" r="9" fill="#66ab8b"/>
+<text x="482" y="344" font-size="25" fill="#a2a29e" text-anchor="middle">0</text>
+<text x="653.2" y="344" font-size="25" fill="#ebebe8" text-anchor="middle">0,8</text>
+<text x="696" y="344" font-size="25" fill="#a2a29e" text-anchor="middle">1</text>
+<path d="M0 387h720" stroke="#43464b" stroke-width="1.5"/>
+<text x="0" y="422" font-size="25" fill="#a2a29e">Exemple jouet</text>
+</svg>

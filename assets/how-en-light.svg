@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 420" width="720" height="420" role="img" aria-label="Example. The text says: The cat sleeps. The assistant guesses: on, the, roof. The large model checks all three at once, keeps the first two and replaces roof with sofa. Three words in one go, instead of one." font-family="-apple-system,BlinkMacSystemFont,&quot;Segoe UI&quot;,&quot;Noto Sans&quot;,Helvetica,Arial,sans-serif">
+<title>Example. The text says: The cat sleeps. The assistant guesses: on, the, roof. The large model checks all three at once, keeps the first two and replaces roof with sofa. Three words in one go, instead of one.</title>
+<path d="M0 1h720" stroke="#c9c9c9" stroke-width="1.5"/>
+<text x="0" y="40" font-size="28" fill="#5e5e5e">1</text>
+<text x="44" y="40" font-size="28" fill="#1a1a1a" font-weight="600">The assistant guesses</text>
+<text x="44" y="86" font-size="27" fill="#1a1a1a">The cat sleeps</text>
+<rect x="340.75" y="55.75" width="102.5" height="42.5" fill="none" stroke="#8a8a8a" stroke-width="1.5"/><text x="392" y="86" font-size="27" fill="#1a1a1a" text-anchor="middle">on</text>
+<rect x="456.75" y="55.75" width="102.5" height="42.5" fill="none" stroke="#8a8a8a" stroke-width="1.5"/><text x="508" y="86" font-size="27" fill="#1a1a1a" text-anchor="middle">the</text>
+<rect x="572.75" y="55.75" width="146.5" height="42.5" fill="none" stroke="#8a8a8a" stroke-width="1.5"/><text x="646" y="86" font-size="27" fill="#1a1a1a" text-anchor="middle">roof</text>
+<path d="M0 123h720" stroke="#c9c9c9" stroke-width="1.5"/>
+<text x="0" y="162" font-size="28" fill="#5e5e5e">2</text>
+<text x="44" y="162" font-size="28" fill="#1a1a1a" font-weight="600">The large model checks</text>
+<text x="44" y="208" font-size="25" fill="#5e5e5e">all at once</text>
+<rect x="340.75" y="177.75" width="102.5" height="42.5" fill="none" stroke="#1a1a1a" stroke-width="1.5"/><text x="354" y="208" font-size="27" fill="#1a1a1a">on</text><path d="M414 200l6 7l11 -14" fill="none" stroke="#1f5a43" stroke-width="3"/>
+<rect x="456.75" y="177.75" width="102.5" height="42.5" fill="none" stroke="#1a1a1a" stroke-width="1.5"/><text x="470" y="208" font-size="27" fill="#1a1a1a">the</text><path d="M530 200l6 7l11 -14" fill="none" stroke="#1f5a43" stroke-width="3"/>
+<rect x="572.75" y="177.75" width="146.5" height="42.5" fill="none" stroke="#8a8a8a" stroke-width="1.5"/><text x="586" y="208" font-size="27" fill="#5e5e5e">roof</text><path d="M691 192l14 14M705 192l-14 14" fill="none" stroke="#5e5e5e" stroke-width="2.5"/>
+<path d="M0 245h720" stroke="#c9c9c9" stroke-width="1.5"/>
+<text x="0" y="284" font-size="28" fill="#5e5e5e">3</text>
+<text x="44" y="284" font-size="28" fill="#1a1a1a" font-weight="600">The text moves on</text>
+<text x="44" y="330" font-size="27" fill="#1a1a1a">The cat sleeps</text>
+<rect x="340" y="299" width="104" height="44" fill="#1f5a43"/><text x="392" y="330" font-size="27" fill="#ffffff" font-weight="600" text-anchor="middle">on</text>
+<rect x="456" y="299" width="104" height="44" fill="#1f5a43"/><text x="508" y="330" font-size="27" fill="#ffffff" font-weight="600" text-anchor="middle">the</text>
+<rect x="572" y="299" width="148" height="44" fill="#1f5a43"/><text x="646" y="330" font-size="27" fill="#ffffff" font-weight="600" text-anchor="middle">sofa</text>
+<path d="M0 367h720" stroke="#1a1a1a" stroke-width="1.5"/>
+<text x="44" y="407" font-size="28" fill="#1a1a1a" font-weight="600">3 words in one go, instead of 1</text>
+</svg>

@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 350" width="720" height="350" role="img" aria-label="Four requests, A to D. Before, guesses of 2, 3, 3, 1 words leave in three trips: 3.06 trips on average. Now all have the same length and leave in one: 1.08 on average." font-family="-apple-system,BlinkMacSystemFont,&quot;Segoe UI&quot;,&quot;Noto Sans&quot;,Helvetica,Arial,sans-serif">
+<title>Four requests, A to D. Before, guesses of 2, 3, 3, 1 words leave in three trips: 3.06 trips on average. Now all have the same length and leave in one: 1.08 on average.</title>
+<path d="M0 1h336" stroke="#1a1a1a" stroke-width="1.5"/>
+<text x="0" y="38" font-size="28" fill="#1a1a1a" font-weight="600">Before</text>
+<text x="0" y="87" font-size="25" fill="#5e5e5e">A</text>
+<path d="M38 64h28v28h-28zM74 64h28v28h-28z" fill="#8a8a8a"/>
+<path d="M158 64.75h12V91.25h-12" fill="none" stroke="#1a1a1a" stroke-width="1.5"/>
+<text x="184" y="87" font-size="25" fill="#1a1a1a">trip 1</text>
+<text x="0" y="129" font-size="25" fill="#5e5e5e">B</text>
+<path d="M38 106h28v28h-28zM74 106h28v28h-28zM110 106h28v28h-28z" fill="#8a8a8a"/>
+<text x="0" y="171" font-size="25" fill="#5e5e5e">C</text>
+<path d="M38 148h28v28h-28zM74 148h28v28h-28zM110 148h28v28h-28z" fill="#8a8a8a"/>
+<path d="M158 106.75h12V175.25h-12" fill="none" stroke="#1a1a1a" stroke-width="1.5"/>
+<text x="184" y="150" font-size="25" fill="#1a1a1a">trip 2</text>
+<text x="0" y="213" font-size="25" fill="#5e5e5e">D</text>
+<path d="M38 190h28v28h-28z" fill="#8a8a8a"/>
+<path d="M158 190.75h12V217.25h-12" fill="none" stroke="#1a1a1a" stroke-width="1.5"/>
+<text x="184" y="213" font-size="25" fill="#1a1a1a">trip 3</text>
+<text x="0" y="280" font-size="25" fill="#5e5e5e"><tspan font-size="38" font-weight="700" letter-spacing="-1" fill="#1a1a1a">3.06</tspan> trips on average</text>
+<path d="M384 1h336" stroke="#1a1a1a" stroke-width="1.5"/>
+<text x="384" y="38" font-size="28" fill="#1a1a1a" font-weight="600">Now</text>
+<text x="384" y="87" font-size="25" fill="#5e5e5e">A</text>
+<path d="M422 64h28v28h-28zM458 64h28v28h-28z" fill="#1f5a43"/>
+<text x="384" y="129" font-size="25" fill="#5e5e5e">B</text>
+<path d="M422 106h28v28h-28zM458 106h28v28h-28z" fill="#1f5a43"/>
+<text x="384" y="171" font-size="25" fill="#5e5e5e">C</text>
+<path d="M422 148h28v28h-28zM458 148h28v28h-28z" fill="#1f5a43"/>
+<text x="384" y="213" font-size="25" fill="#5e5e5e">D</text>
+<path d="M422 190h28v28h-28zM458 190h28v28h-28z" fill="#1f5a43"/>
+<path d="M542 64.75h12V217.25h-12" fill="none" stroke="#1a1a1a" stroke-width="1.5"/>
+<text x="568" y="150" font-size="25" fill="#1a1a1a">one trip</text>
+<text x="384" y="280" font-size="25" fill="#5e5e5e"><tspan font-size="38" font-weight="700" letter-spacing="-1" fill="#1a1a1a">1.08</tspan> trips on average</text>
+<path d="M0 303h720" stroke="#c9c9c9" stroke-width="1.5"/>
+<text x="0" y="338" font-size="25" fill="#5e5e5e">1 square = 1 guessed word</text>
+</svg>

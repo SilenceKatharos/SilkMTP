@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 206" width="720" height="206" role="img" aria-label="Première devinette juste, sur les 501 réponses du test : 79,9 % pour l’assistant d’origine, 82,4 % une fois mieux formé, +2,48 points." font-family="-apple-system,BlinkMacSystemFont,&quot;Segoe UI&quot;,&quot;Noto Sans&quot;,Helvetica,Arial,sans-serif">
+<title>Première devinette juste, sur les 501 réponses du test : 79,9 % pour l’assistant d’origine, 82,4 % une fois mieux formé, +2,48 points.</title>
+<path d="M0 1h720" stroke="#1a1a1a" stroke-width="1.5"/>
+<text x="0" y="38" font-size="28" fill="#1a1a1a" font-weight="600">Première devinette juste</text>
+<text x="0" y="84" font-size="25" fill="#5e5e5e">D’origine</text>
+<path d="M180 66h223.7v19h-223.7z" fill="#8a8a8a"/>
+<path d="M403.7 66.75H460v17.5H403.7" fill="none" stroke="#8a8a8a" stroke-width="1.5"/>
+<text x="472" y="86" font-size="29" fill="#1a1a1a">79,9 %</text>
+<text x="0" y="126" font-size="25" fill="#1a1a1a" font-weight="600">Mieux formé</text>
+<path d="M180 108h230.7v19h-230.7z" fill="#1f5a43"/>
+<path d="M410.7 108.75H460v17.5H410.7" fill="none" stroke="#8a8a8a" stroke-width="1.5"/>
+<text x="472" y="128" font-size="29" fill="#1a1a1a" font-weight="700">82,4 %</text>
+<path d="M180 58V136" stroke="#1a1a1a" stroke-width="1.5"/>
+<text x="720" y="92" font-size="38" fill="#1a1a1a" font-weight="700" text-anchor="end" letter-spacing="-1">+2,48</text>
+<text x="720" y="124" font-size="25" fill="#5e5e5e" text-anchor="end">points</text>
+<path d="M0 159h720" stroke="#c9c9c9" stroke-width="1.5"/>
+<text x="0" y="194" font-size="25" fill="#5e5e5e">Test : 501 réponses, lu une fois</text>
+</svg>

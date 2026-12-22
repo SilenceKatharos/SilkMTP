@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 446" width="720" height="446" role="img" aria-label="Bar chart, Qwen4, tokens per second without MTP, then with SilkMTP. English: 54, then 105. Code: 54, then 118. Other languages: 54, then 89. With reasoning: 54, then 98. These types overlap." font-family="-apple-system,BlinkMacSystemFont,&quot;Segoe UI&quot;,&quot;Noto Sans&quot;,Helvetica,Arial,sans-serif">
+<title>Bar chart, Qwen4, tokens per second without MTP, then with SilkMTP. English: 54, then 105. Code: 54, then 118. Other languages: 54, then 89. With reasoning: 54, then 98. These types overlap.</title>
+<path d="M0 1h720" stroke="#1a1a1a" stroke-width="1.5"/>
+<text x="0" y="38" font-size="28" fill="#1a1a1a" font-weight="600">Qwen4, by type of text</text>
+<rect x="0" y="62" width="19" height="19" fill="#8a8a8a"/>
+<text x="30" y="80" font-size="25" fill="#5e5e5e">Without MTP</text>
+<rect x="210" y="62" width="19" height="19" fill="#1f5a43"/>
+<text x="240" y="80" font-size="25" fill="#1a1a1a" font-weight="600">With SilkMTP</text>
+<text x="0" y="141" font-size="25" fill="#1a1a1a">English</text>
+<path d="M210 108h196.8v19h-196.8z" fill="#8a8a8a"/>
+<text x="418.8" y="127" font-size="25" fill="#1a1a1a">54</text>
+<path d="M210 135h382.6v19h-382.6z" fill="#1f5a43"/>
+<text x="604.6" y="155" font-size="29" fill="#1a1a1a" font-weight="700">105</text>
+<path d="M210 104V158" stroke="#1a1a1a" stroke-width="1.5"/>
+<text x="0" y="215" font-size="25" fill="#1a1a1a">Code</text>
+<path d="M210 182h196.8v19h-196.8z" fill="#8a8a8a"/>
+<text x="418.8" y="201" font-size="25" fill="#1a1a1a">54</text>
+<path d="M210 209h430v19h-430z" fill="#1f5a43"/>
+<text x="652" y="229" font-size="29" fill="#1a1a1a" font-weight="700">118</text>
+<path d="M210 178V232" stroke="#1a1a1a" stroke-width="1.5"/>
+<text x="0" y="289" font-size="25" fill="#1a1a1a">Other languages</text>
+<path d="M210 256h196.8v19h-196.8z" fill="#8a8a8a"/>
+<text x="418.8" y="275" font-size="25" fill="#1a1a1a">54</text>
+<path d="M210 283h324.3v19h-324.3z" fill="#1f5a43"/>
+<text x="546.3" y="303" font-size="29" fill="#1a1a1a" font-weight="700">89</text>
+<path d="M210 252V306" stroke="#1a1a1a" stroke-width="1.5"/>
+<text x="0" y="363" font-size="25" fill="#1a1a1a">With reasoning</text>
+<path d="M210 330h196.8v19h-196.8z" fill="#8a8a8a"/>
+<text x="418.8" y="349" font-size="25" fill="#1a1a1a">54</text>
+<path d="M210 357h357.1v19h-357.1z" fill="#1f5a43"/>
+<text x="579.1" y="377" font-size="29" fill="#1a1a1a" font-weight="700">98</text>
+<path d="M210 326V380" stroke="#1a1a1a" stroke-width="1.5"/>
+<path d="M0 399h720" stroke="#c9c9c9" stroke-width="1.5"/>
+<text x="0" y="434" font-size="25" fill="#5e5e5e">Tokens per second. These types overlap.</text>
+</svg>

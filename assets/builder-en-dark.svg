@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 462" width="720" height="462" role="img" aria-label="1. Your model, with its large word table. 2. It writes texts: code, maths, several languages. 3. They give a small table, about 8x fewer bytes read. 4. Two results: a report and a new model file." font-family="-apple-system,BlinkMacSystemFont,&quot;Segoe UI&quot;,&quot;Noto Sans&quot;,Helvetica,Arial,sans-serif">
+<title>1. Your model, with its large word table. 2. It writes texts: code, maths, several languages. 3. They give a small table, about 8x fewer bytes read. 4. Two results: a report and a new model file.</title>
+<path d="M0 1h720" stroke="#43464b" stroke-width="1.5"/><text x="0" y="40" font-size="28" fill="#a2a29e">1</text><text x="44" y="40" font-size="28" fill="#ebebe8" font-weight="600">Your model</text>
+<text x="44" y="78" font-size="25" fill="#a2a29e">its large word table</text>
+<rect x="400" y="26" width="320" height="66" fill="#686864"/>
+<path d="M0 111h720" stroke="#43464b" stroke-width="1.5"/><text x="0" y="150" font-size="28" fill="#a2a29e">2</text><text x="44" y="150" font-size="28" fill="#ebebe8" font-weight="600">It writes texts</text>
+<text x="44" y="188" font-size="25" fill="#a2a29e">code, maths, languages</text>
+<path d="M400 146h270M400 165h320M400 184h210M400 203h296" stroke="#686864" stroke-width="5"/>
+<path d="M0 221h720" stroke="#43464b" stroke-width="1.5"/><text x="0" y="260" font-size="28" fill="#a2a29e">3</text><text x="44" y="260" font-size="28" fill="#ebebe8" font-weight="600">A small table</text>
+<text x="44" y="298" font-size="25" fill="#a2a29e">about 8x fewer bytes read</text>
+<rect x="400" y="246" width="40" height="66" fill="#66ab8b"/>
+<path d="M0 331h720" stroke="#43464b" stroke-width="1.5"/><text x="0" y="370" font-size="28" fill="#a2a29e">4</text><text x="44" y="370" font-size="28" fill="#ebebe8" font-weight="600">Two results</text>
+<text x="44" y="408" font-size="25" fill="#a2a29e">the report</text>
+<text x="720" y="408" font-size="25" fill="#ebebe8" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,&quot;Liberation Mono&quot;,monospace">build/report.json</text>
+<text x="44" y="446" font-size="25" fill="#a2a29e">the new model file</text>
+<text x="720" y="446" font-size="25" fill="#ebebe8" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,&quot;Liberation Mono&quot;,monospace">MODEL-silk.gguf</text>
+</svg>

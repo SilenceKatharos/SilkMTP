@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 382" width="720" height="382" role="img" aria-label="Barres, mots devinés à chaque fois, en moyenne : réflexion 2,2 ; prose, conversation 2,3 ; autres langues 2,3 ; code 3,3 ; mathématiques 3,4 ; JSON, structures 3,4 ; appels d’outil 4,5." font-family="-apple-system,BlinkMacSystemFont,&quot;Segoe UI&quot;,&quot;Noto Sans&quot;,Helvetica,Arial,sans-serif">
+<title>Barres, mots devinés à chaque fois, en moyenne : réflexion 2,2 ; prose, conversation 2,3 ; autres langues 2,3 ; code 3,3 ; mathématiques 3,4 ; JSON, structures 3,4 ; appels d’outil 4,5.</title>
+<path d="M0 1h720" stroke="#ebebe8" stroke-width="1.5"/>
+<text x="0" y="38" font-size="28" fill="#ebebe8" font-weight="600">Mots devinés à chaque fois</text>
+<text x="0" y="84" font-size="25" fill="#ebebe8">réflexion</text><path d="M252 66h190.7v19h-190.7z" fill="#66ab8b"/><text x="454.7" y="86" font-size="29" fill="#ebebe8">2,2</text>
+<text x="0" y="122" font-size="25" fill="#ebebe8">prose, conversation</text><path d="M252 104h199.3v19h-199.3z" fill="#66ab8b"/><text x="463.3" y="124" font-size="29" fill="#ebebe8">2,3</text>
+<text x="0" y="160" font-size="25" fill="#ebebe8">autres langues</text><path d="M252 142h199.3v19h-199.3z" fill="#66ab8b"/><text x="463.3" y="162" font-size="29" fill="#ebebe8">2,3</text>
+<text x="0" y="198" font-size="25" fill="#ebebe8">code</text><path d="M252 180h286v19h-286z" fill="#66ab8b"/><text x="550" y="200" font-size="29" fill="#ebebe8">3,3</text>
+<text x="0" y="236" font-size="25" fill="#ebebe8">mathématiques</text><path d="M252 218h294.7v19h-294.7z" fill="#66ab8b"/><text x="558.7" y="238" font-size="29" fill="#ebebe8">3,4</text>
+<text x="0" y="274" font-size="25" fill="#ebebe8">JSON, structures</text><path d="M252 256h294.7v19h-294.7z" fill="#66ab8b"/><text x="558.7" y="276" font-size="29" fill="#ebebe8">3,4</text>
+<text x="0" y="312" font-size="25" fill="#ebebe8">appels d’outil</text><path d="M252 294h390v19h-390z" fill="#66ab8b"/><text x="654" y="314" font-size="29" fill="#ebebe8">4,5</text>
+<path d="M252 58V322" stroke="#ebebe8" stroke-width="1.5"/>
+<path d="M0 335h720" stroke="#43464b" stroke-width="1.5"/>
+<text x="0" y="370" font-size="25" fill="#a2a29e">Moyennes, sans marge d’erreur</text>
+</svg>

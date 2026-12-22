@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 420" width="720" height="420" role="img" aria-label="Exemple inventé. 1. Le grand modèle répond : Afin de mieux comprendre. 2. On note ses 32 meilleurs choix à chaque mot : comprendre loin devant saisir. 3. L’assistant, qui disait saisir, apprend à dire comprendre. Même taille, même coût." font-family="-apple-system,BlinkMacSystemFont,&quot;Segoe UI&quot;,&quot;Noto Sans&quot;,Helvetica,Arial,sans-serif">
+<title>Exemple inventé. 1. Le grand modèle répond : Afin de mieux comprendre. 2. On note ses 32 meilleurs choix à chaque mot : comprendre loin devant saisir. 3. L’assistant, qui disait saisir, apprend à dire comprendre. Même taille, même coût.</title>
+<path d="M0 1h720" stroke="#c9c9c9" stroke-width="1.5"/><text x="0" y="40" font-size="28" fill="#5e5e5e">1</text><text x="44" y="40" font-size="28" fill="#1a1a1a" font-weight="600">Le grand modèle répond</text>
+<text x="44" y="86" font-size="27" fill="#1a1a1a">Afin de mieux</text>
+<rect x="540.75" y="55.75" width="178.5" height="42.5" fill="none" stroke="#1a1a1a" stroke-width="1.5"/><text x="630" y="86" font-size="27" fill="#1a1a1a" text-anchor="middle">comprendre</text>
+<path d="M0 123h720" stroke="#c9c9c9" stroke-width="1.5"/><text x="0" y="162" font-size="28" fill="#5e5e5e">2</text><text x="44" y="162" font-size="28" fill="#1a1a1a" font-weight="600">On note ses choix</text>
+<text x="44" y="208" font-size="25" fill="#5e5e5e">les 32 meilleurs, à chaque mot</text>
+<text x="556" y="172" font-size="25" fill="#1a1a1a" text-anchor="end">comprendre</text>
+<path d="M570 155h150v19h-150z" fill="#8a8a8a"/>
+<text x="556" y="208" font-size="25" fill="#1a1a1a" text-anchor="end">saisir</text>
+<path d="M570 191h16v19h-16z" fill="#8a8a8a"/>
+<path d="M570 148V217" stroke="#1a1a1a" stroke-width="1.5"/>
+<path d="M0 245h720" stroke="#c9c9c9" stroke-width="1.5"/><text x="0" y="284" font-size="28" fill="#5e5e5e">3</text><text x="44" y="284" font-size="28" fill="#1a1a1a" font-weight="600">L’assistant apprend à faire pareil</text>
+<text x="44" y="330" font-size="27" fill="#1a1a1a">Afin de mieux</text>
+<rect x="358.75" y="299.75" width="128.5" height="42.5" fill="none" stroke="#8a8a8a" stroke-width="1.5"/><text x="372" y="330" font-size="27" fill="#5e5e5e">saisir</text><path d="M459 314l14 14M473 314l-14 14" fill="none" stroke="#5e5e5e" stroke-width="2.5"/>
+<path d="M500 321h28m-8 -7l8 7l-8 7" fill="none" stroke="#5e5e5e" stroke-width="2"/>
+<rect x="540" y="299" width="180" height="44" fill="#1f5a43"/><text x="630" y="330" font-size="27" fill="#ffffff" font-weight="600" text-anchor="middle">comprendre</text>
+<path d="M0 367h720" stroke="#1a1a1a" stroke-width="1.5"/>
+<text x="44" y="407" font-size="28" fill="#1a1a1a" font-weight="600">Même taille, même coût</text>
+<text x="720" y="407" font-size="25" fill="#5e5e5e" text-anchor="end">Exemple inventé</text>
+</svg>

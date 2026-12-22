@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 382" width="720" height="382" role="img" aria-label="Bar chart, words guessed each time, on average: reasoning 2.2; prose, conversation 2.3; other languages 2.3; code 3.3; mathematics 3.4; JSON, structures 3.4; tool calls 4.5." font-family="-apple-system,BlinkMacSystemFont,&quot;Segoe UI&quot;,&quot;Noto Sans&quot;,Helvetica,Arial,sans-serif">
+<title>Bar chart, words guessed each time, on average: reasoning 2.2; prose, conversation 2.3; other languages 2.3; code 3.3; mathematics 3.4; JSON, structures 3.4; tool calls 4.5.</title>
+<path d="M0 1h720" stroke="#1a1a1a" stroke-width="1.5"/>
+<text x="0" y="38" font-size="28" fill="#1a1a1a" font-weight="600">Words guessed each time</text>
+<text x="0" y="84" font-size="25" fill="#1a1a1a">reasoning</text><path d="M252 66h190.7v19h-190.7z" fill="#1f5a43"/><text x="454.7" y="86" font-size="29" fill="#1a1a1a">2.2</text>
+<text x="0" y="122" font-size="25" fill="#1a1a1a">prose, conversation</text><path d="M252 104h199.3v19h-199.3z" fill="#1f5a43"/><text x="463.3" y="124" font-size="29" fill="#1a1a1a">2.3</text>
+<text x="0" y="160" font-size="25" fill="#1a1a1a">other languages</text><path d="M252 142h199.3v19h-199.3z" fill="#1f5a43"/><text x="463.3" y="162" font-size="29" fill="#1a1a1a">2.3</text>
+<text x="0" y="198" font-size="25" fill="#1a1a1a">code</text><path d="M252 180h286v19h-286z" fill="#1f5a43"/><text x="550" y="200" font-size="29" fill="#1a1a1a">3.3</text>
+<text x="0" y="236" font-size="25" fill="#1a1a1a">mathematics</text><path d="M252 218h294.7v19h-294.7z" fill="#1f5a43"/><text x="558.7" y="238" font-size="29" fill="#1a1a1a">3.4</text>
+<text x="0" y="274" font-size="25" fill="#1a1a1a">JSON, structures</text><path d="M252 256h294.7v19h-294.7z" fill="#1f5a43"/><text x="558.7" y="276" font-size="29" fill="#1a1a1a">3.4</text>
+<text x="0" y="312" font-size="25" fill="#1a1a1a">tool calls</text><path d="M252 294h390v19h-390z" fill="#1f5a43"/><text x="654" y="314" font-size="29" fill="#1a1a1a">4.5</text>
+<path d="M252 58V322" stroke="#1a1a1a" stroke-width="1.5"/>
+<path d="M0 335h720" stroke="#c9c9c9" stroke-width="1.5"/>
+<text x="0" y="370" font-size="25" fill="#5e5e5e">Averages, without error margins</text>
+</svg>

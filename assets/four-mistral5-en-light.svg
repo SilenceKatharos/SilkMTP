@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 266" width="720" height="266" role="img" aria-label="Bar chart, four requests at once, total tokens per second, two runs each. Without MTP: 58.6 and 55.5. Official MTP: 52.4 and 51.9. SilkMTP: 61.3 and 58.1." font-family="-apple-system,BlinkMacSystemFont,&quot;Segoe UI&quot;,&quot;Noto Sans&quot;,Helvetica,Arial,sans-serif">
+<title>Bar chart, four requests at once, total tokens per second, two runs each. Without MTP: 58.6 and 55.5. Official MTP: 52.4 and 51.9. SilkMTP: 61.3 and 58.1.</title>
+<path d="M0 1h720" stroke="#1a1a1a" stroke-width="1.5"/>
+<text x="0" y="38" font-size="28" fill="#1a1a1a" font-weight="600">Four requests at once</text>
+<text x="0" y="86" font-size="25" fill="#5e5e5e">Without MTP</text>
+<path d="M200 64h250.5v12h-250.5z" fill="#8a8a8a"/>
+<path d="M200 79h237.2v12h-237.2z" fill="#8a8a8a"/>
+<text x="462.5" y="88" font-size="29" fill="#1a1a1a">58.6 and 55.5</text>
+<text x="0" y="136" font-size="25" fill="#5e5e5e">Official MTP</text>
+<path d="M200 114h224v12h-224z" fill="#8a8a8a"/>
+<path d="M200 129h221.8v12h-221.8z" fill="#8a8a8a"/>
+<text x="436" y="138" font-size="29" fill="#1a1a1a">52.4 and 51.9</text>
+<text x="0" y="186" font-size="25" fill="#1a1a1a" font-weight="600">SilkMTP</text>
+<path d="M200 164h262v12h-262z" fill="#1f5a43"/>
+<path d="M200 179h248.3v12h-248.3z" fill="#1f5a43"/>
+<text x="474" y="188" font-size="29" fill="#1a1a1a" font-weight="700">61.3 and 58.1</text>
+<path d="M200 58V201" stroke="#1a1a1a" stroke-width="1.5"/>
+<path d="M0 219h720" stroke="#c9c9c9" stroke-width="1.5"/>
+<text x="0" y="254" font-size="25" fill="#5e5e5e">Total tokens per second, two runs each</text>
+</svg>

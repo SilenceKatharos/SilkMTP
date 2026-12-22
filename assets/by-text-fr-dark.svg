@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 446" width="720" height="446" role="img" aria-label="Barres, Qwen4, tokens par seconde sans MTP, puis avec SilkMTP. Anglais : 54, puis 105. Code : 54, puis 118. Autres langues : 54, puis 89. Avec réflexion : 54, puis 98. Ces types se recoupent." font-family="-apple-system,BlinkMacSystemFont,&quot;Segoe UI&quot;,&quot;Noto Sans&quot;,Helvetica,Arial,sans-serif">
+<title>Barres, Qwen4, tokens par seconde sans MTP, puis avec SilkMTP. Anglais : 54, puis 105. Code : 54, puis 118. Autres langues : 54, puis 89. Avec réflexion : 54, puis 98. Ces types se recoupent.</title>
+<path d="M0 1h720" stroke="#ebebe8" stroke-width="1.5"/>
+<text x="0" y="38" font-size="28" fill="#ebebe8" font-weight="600">Qwen4, par type de texte</text>
+<rect x="0" y="62" width="19" height="19" fill="#686864"/>
+<text x="30" y="80" font-size="25" fill="#a2a29e">Sans MTP</text>
+<rect x="210" y="62" width="19" height="19" fill="#66ab8b"/>
+<text x="240" y="80" font-size="25" fill="#ebebe8" font-weight="600">Avec SilkMTP</text>
+<text x="0" y="141" font-size="25" fill="#ebebe8">Anglais</text>
+<path d="M210 108h196.8v19h-196.8z" fill="#686864"/>
+<text x="418.8" y="127" font-size="25" fill="#ebebe8">54</text>
+<path d="M210 135h382.6v19h-382.6z" fill="#66ab8b"/>
+<text x="604.6" y="155" font-size="29" fill="#ebebe8" font-weight="700">105</text>
+<path d="M210 104V158" stroke="#ebebe8" stroke-width="1.5"/>
+<text x="0" y="215" font-size="25" fill="#ebebe8">Code</text>
+<path d="M210 182h196.8v19h-196.8z" fill="#686864"/>
+<text x="418.8" y="201" font-size="25" fill="#ebebe8">54</text>
+<path d="M210 209h430v19h-430z" fill="#66ab8b"/>
+<text x="652" y="229" font-size="29" fill="#ebebe8" font-weight="700">118</text>
+<path d="M210 178V232" stroke="#ebebe8" stroke-width="1.5"/>
+<text x="0" y="289" font-size="25" fill="#ebebe8">Autres langues</text>
+<path d="M210 256h196.8v19h-196.8z" fill="#686864"/>
+<text x="418.8" y="275" font-size="25" fill="#ebebe8">54</text>
+<path d="M210 283h324.3v19h-324.3z" fill="#66ab8b"/>
+<text x="546.3" y="303" font-size="29" fill="#ebebe8" font-weight="700">89</text>
+<path d="M210 252V306" stroke="#ebebe8" stroke-width="1.5"/>
+<text x="0" y="363" font-size="25" fill="#ebebe8">Avec réflexion</text>
+<path d="M210 330h196.8v19h-196.8z" fill="#686864"/>
+<text x="418.8" y="349" font-size="25" fill="#ebebe8">54</text>
+<path d="M210 357h357.1v19h-357.1z" fill="#66ab8b"/>
+<text x="579.1" y="377" font-size="29" fill="#ebebe8" font-weight="700">98</text>
+<path d="M210 326V380" stroke="#ebebe8" stroke-width="1.5"/>
+<path d="M0 399h720" stroke="#43464b" stroke-width="1.5"/>
+<text x="0" y="434" font-size="25" fill="#a2a29e">Tokens par seconde. Ces types se recoupent.</text>
+</svg>

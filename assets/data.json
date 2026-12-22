@@ -1,0 +1,40 @@
+{
+  "note": "Every number shown in the images. One entry in models = one group of bars and one badge; id is the name of its page in models/. null means not measured: that bar and its gain are left out. pages holds the numbers of the other pages' images. After a change: node assets/build.mjs, then fix the lines it points out in the pages.",
+  "models": [
+    {
+      "id": "qwen4",
+      "name": "Qwen4-35B-A3B",
+      "tokens_per_second": { "without_mtp": 54.3, "with_mtp": 74.4, "silkmtp": 98.7 },
+      "tokens_per_round": { "with_mtp": 2.64, "silkmtp": 2.83 },
+      "gain_percent": { "against_without_mtp": 81.8, "against_with_mtp": 32.7 },
+      "mb_read_per_guess": { "full": 286, "silkhead": 34.5 },
+      "four_requests": { "none": [91.1, 94.3], "before": [80.1, 79.9], "silkmtp": [103.1, 104.6] }
+    },
+    {
+      "id": "mistral5",
+      "name": "Mistral 5 Nano",
+      "tokens_per_second": { "without_mtp": null, "with_mtp": 43.1, "silkmtp": 51.7 },
+      "gain_percent": { "against_without_mtp": null, "against_with_mtp": 20.4 },
+      "mb_read_per_guess": { "full": 856, "silkhead": 35, "about": true },
+      "four_requests": { "none": [58.6, 55.5], "with_mtp": [52.4, 51.9], "silkmtp": [61.3, 58.1] }
+    }
+  ],
+  "silkhead": { "vocabulary": 248320, "kept": 1944, "words_per_dot": 400, "quick_sort_mb": 32, "close_look_mb": 2 },
+  "pages": {
+    "retrained": { "choices_recorded": 32, "first_guess_right_percent": { "original": 79.9, "retrained": 82.38 }, "difference_points": 2.48, "test_answers": 501 },
+    "stop": { "invented_chances": [0.9, 0.8, 0.7, 0.6], "words_per_second": 95, "cost_ms": 3.4 },
+    "words_guessed": { "reasoning": 2.2, "prose": 2.3, "other_languages": 2.3, "code": 3.3, "maths": 3.4, "json": 3.4, "tools": 4.5 },
+    "rounding": { "numbers": [0.4, 0.4] },
+    "draws": { "big": 60, "large": 40 },
+    "trips": { "lengths": [2, 3, 3, 1], "common_example": 2, "before": 3.06, "after": 1.08 },
+    "tolerance": { "chances_percent": [45, 30, 2], "one_part_in": 3 },
+    "by_text": {
+      "english": { "without_mtp": 54, "silkmtp": 105 },
+      "code": { "without_mtp": 54, "silkmtp": 118 },
+      "other_languages": { "without_mtp": 54, "silkmtp": 89 },
+      "reasoning": { "without_mtp": 54, "silkmtp": 98 }
+    },
+    "install": { "large_model_gb": 32, "assistant_gb": 1.36 },
+    "builder": { "times_fewer_bytes": 8 }
+  }
+}

@@ -1,0 +1,88 @@
+<h1><picture><source media="(prefers-color-scheme: dark)" srcset="../assets/banner-fr-dark.svg"><img src="../assets/banner-fr-light.svg" alt="SilkMTP. La même IA, en plus rapide." width="640"></picture></h1>
+
+<p><a href="#démarrage-rapide">Démarrage rapide</a> · <a href="docs/benchmarks.md">Les mesures</a> · <a href="../README.md">English version</a></p>
+
+## Les résultats : jusqu’à 82 % plus vite, sur le même modèle
+
+**82 % plus vite que sans MTP** sur Qwen4. Face au MTP officiel, **33 % plus vite** sur Qwen4 et **20 % plus vite** sur Mistral 5 Nano. Le MTP, c’est le petit assistant fourni avec un modèle, qui devine ses prochains mots. SilkMTP rend cet assistant bien meilleur.
+
+<p>
+<picture><source media="(prefers-color-scheme: dark)" srcset="../assets/demo-fr-dark.svg"><img src="../assets/demo-fr-light.svg" alt="Illustration animée, ralentie 17 fois, pas un enregistrement. Qwen4-35B-A3B écrit trois fois le même petit texte, aux vitesses moyennes mesurées : 54,3 tokens par seconde sans MTP, 74,4 avec son MTP, 98,7 avec SilkMTP. SilkMTP finit le premier : 82 % plus vite que sans MTP, 33 % plus vite qu’avec son MTP." width="520"></picture>
+</p>
+
+Les mêmes mesures, avec tous les modèles essayés jusqu’ici :
+
+<p>
+<picture><source media="(prefers-color-scheme: dark)" srcset="../assets/results-fr-dark.svg"><img src="../assets/results-fr-light.svg" alt="Barres, tokens par seconde. Qwen4-35B-A3B : 54,3 sans MTP, 74,4 avec son MTP, 98,7 avec SilkMTP ; 82 % plus vite que sans MTP, 33 % plus vite qu’avec son MTP. Mistral 5 Nano : 43,1 avec son MTP, 51,7 avec SilkMTP ; 20 % plus vite qu’avec son MTP." width="520"></picture>
+</p>
+
+<p>
+<picture><source media="(prefers-color-scheme: dark)" srcset="../assets/promises-fr-dark.svg"><img src="../assets/promises-fr-light.svg" alt="Plus rapide, mot après mot. Même modèle, même qualité. Un seul réglage : --silk." width="520"></picture>
+</p>
+
+**Bon à savoir.** Toutes les vitesses sont mesurées sur une seule machine AMD Strix Halo, une demande à la fois : 52 questions pour Qwen4, 64 pour Mistral 5 Nano, où le MTP officiel est à son meilleur réglage. Aucune perte de qualité mesurable sur 20 160 tokens de textes humains, vérifié sur Qwen4. Tout est dans [les mesures](docs/benchmarks.md).
+
+## Modèles pris en charge
+
+<p>
+<a href="models/qwen4.md"><picture><source media="(prefers-color-scheme: dark)" srcset="../assets/badge-qwen4-fr-dark.svg"><img src="../assets/badge-qwen4-fr-light.svg" alt="Qwen4-35B-A3B : mesuré"></picture></a>
+<a href="models/mistral5.md"><picture><source media="(prefers-color-scheme: dark)" srcset="../assets/badge-mistral5-fr-dark.svg"><img src="../assets/badge-mistral5-fr-light.svg" alt="Mistral 5 Nano : mesuré"></picture></a>
+</p>
+
+| Modèle | Gain | État | |
+|---|---|---|---|
+| **Qwen4-35B-A3B** | **82 %** plus vite que sans MTP, **33 %** plus vite qu’avec son MTP | prêt et mesuré, avec notre assistant | [sa page](models/qwen4.md) |
+| **Mistral 5 Nano** | **20 %** plus vite qu’avec son MTP | pris en charge et mesuré, avec l’assistant de Mistral ; le nôtre reste à venir | [sa page](models/mistral5.md) |
+
+## Comment ça marche
+
+Une IA écrit mot après mot, et chaque mot lui demande un gros calcul. Pour aller plus vite, un petit assistant propose les prochains mots, et le grand modèle les vérifie tous d’un coup.
+
+<p>
+<picture><source media="(prefers-color-scheme: dark)" srcset="../assets/how-fr-dark.svg"><img src="../assets/how-fr-light.svg" alt="Exemple. Le texte dit : Le chat dort. L’assistant propose : sur, le, toit. Le grand modèle vérifie les trois d’un coup, garde les deux premiers et remplace toit par canapé. Trois mots d’un coup, au lieu d’un seul." width="520"></picture>
+</p>
+
+Avec SilkMTP, l’assistant devine mieux, devine plus vite, et s’arrête quand il n’est pas sûr. Le grand modèle, lui, ne change pas : il a toujours le dernier mot.
+
+## Une toile légère sur tous les mots
+
+Pour deviner un mot, l’assistant examinait tous ceux qu’il connaît. **SilkHead**, « la toile », en garde environ 2 000, et seuls ceux-là sont regardés de près. C’est comme chercher un livre en allant d’abord au bon rayon.
+
+<p>
+<picture><source media="(prefers-color-scheme: dark)" srcset="../assets/net-fr-dark.svg"><img src="../assets/net-fr-light.svg" alt="248 320 mots passent dans SilkHead, un filet léger. Environ 2 000 sont gardés, puis un seul est choisi." width="520"></picture>
+</p>
+
+## Démarrage rapide
+
+[Compilez notre version de llama.cpp et téléchargez les deux fichiers](docs/install.md), puis lancez-la en une commande :
+
+```sh
+llama-server -m CIBLE.gguf -md TETE.gguf --silk -ngl 999 -ngld 999
+```
+
+## Pour aller plus loin
+
+- **Les pièces :** [SilkHead](docs/silkhead.md) · [un assistant mieux formé](docs/retrained-head.md) · [plus léger](docs/guided-4bit.md) · [qui hésite comme le modèle](docs/sampled-drafts.md) · [qui sait s’arrêter](docs/adaptive-stop.md) · [plusieurs demandes à la fois](docs/under-load.md) · [un moteur qui gaspille moins](docs/engine.md)
+- **Pour s’en servir :** [installation](docs/install.md) · [Qwen4](models/qwen4.md) · [Mistral 5 Nano](models/mistral5.md) · [construire SilkHead pour un autre modèle](tools/silkhead-build.md) · [option de tolérance](docs/tolerance.md), coupée par défaut
+
+## Licence
+
+- **Notre code :** MIT.
+- **Notre assistant pour Qwen4 :** Apache 2.0, dérivé de Qwen4-35B-A3B (© 2026 Alibaba Cloud) et modifié, ce n’est pas une publication officielle de Qwen.
+- **L’assistant pour Mistral 5 Nano :** licence de Mistral.
+- **llama.cpp :** MIT, © The ggml authors.
+
+Plusieurs idées viennent d’autres équipes, à commencer par [SpecVocab](https://arxiv.org/abs/2602.13836). Chaque page cite ses sources. © 2026 SilenceKatharos.
+
+<sub>Code et pages écrits avec l’aide d’une IA.</sub>
+
+## Citer ce travail
+
+```bibtex
+@software{silkmtp2026,
+  author = {SilenceKatharos},
+  title  = {SilkMTP: faster text generation with a better MTP assistant},
+  year   = {2026}
+}
+```
+

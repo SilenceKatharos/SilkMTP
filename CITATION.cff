@@ -1,0 +1,7 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+type: software
+title: "SilkMTP: faster text generation with a better MTP assistant"
+authors:
+  - name: "SilenceKatharos"
+license: MIT

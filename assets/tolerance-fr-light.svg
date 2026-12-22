@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 282" width="720" height="282" role="img" aria-label="Exemple inventé. Chance donnée par le grand modèle : grand, son premier choix, 45 % ; vaste 30 % ; violet 2 %. La ligne est à un tiers du premier choix, 15 % : vaste est gardé, violet est refusé." font-family="-apple-system,BlinkMacSystemFont,&quot;Segoe UI&quot;,&quot;Noto Sans&quot;,Helvetica,Arial,sans-serif">
+<title>Exemple inventé. Chance donnée par le grand modèle : grand, son premier choix, 45 % ; vaste 30 % ; violet 2 %. La ligne est à un tiers du premier choix, 15 % : vaste est gardé, violet est refusé.</title>
+<path d="M0 1h720" stroke="#1a1a1a" stroke-width="1.5"/>
+<text x="0" y="38" font-size="28" fill="#1a1a1a" font-weight="600">Chance donnée par le grand modèle</text>
+<text x="0" y="92" font-size="27" fill="#1a1a1a">« grand »</text>
+<path d="M140 73h297v19h-297z" fill="#8a8a8a"/>
+<text x="449" y="94" font-size="29" fill="#1a1a1a">45 %</text>
+<text x="546" y="92" font-size="25" fill="#5e5e5e">premier choix</text>
+<path d="M239 73v19" stroke="#ffffff" stroke-width="2"/>
+<text x="0" y="138" font-size="27" fill="#1a1a1a">« vaste »</text>
+<path d="M140 119h198v19h-198z" fill="#1f5a43"/>
+<text x="350" y="140" font-size="29" fill="#1a1a1a" font-weight="700">30 %</text>
+<path d="M548 130l6 7l11 -14" fill="none" stroke="#1f5a43" stroke-width="3"/><text x="580" y="138" font-size="27" fill="#1a1a1a" font-weight="600">gardé</text>
+<path d="M239 119v19" stroke="#ffffff" stroke-width="2"/>
+<text x="0" y="184" font-size="27" fill="#1a1a1a">« violet »</text>
+<path d="M140 165h13.2v19h-13.2z" fill="#8a8a8a"/>
+<text x="165.2" y="186" font-size="29" fill="#1a1a1a" font-weight="700">2 %</text>
+<path d="M549 168l14 14M563 168l-14 14" fill="none" stroke="#5e5e5e" stroke-width="2.5"/><text x="580" y="184" font-size="27" fill="#1a1a1a" font-weight="600">refusé</text>
+
+<path d="M140 62V194" stroke="#1a1a1a" stroke-width="1.5"/>
+<path d="M239 58V73M239 92V119M239 138V208h14" fill="none" stroke="#1a1a1a" stroke-width="2"/>
+<text x="261" y="217" font-size="25" fill="#1a1a1a">un tiers du premier choix : 15 %</text>
+<path d="M0 235h720" stroke="#c9c9c9" stroke-width="1.5"/>
+<text x="0" y="270" font-size="25" fill="#5e5e5e">Exemple inventé</text>
+</svg>

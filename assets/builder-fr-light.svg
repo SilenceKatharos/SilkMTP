@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 462" width="720" height="462" role="img" aria-label="1. Votre modèle, avec son grand tableau de mots. 2. Il écrit des textes : code, maths, plusieurs langues. 3. Ils donnent un petit tableau, environ 8 fois moins d’octets à lire. 4. Deux résultats : un rapport et un nouveau fichier de modèle." font-family="-apple-system,BlinkMacSystemFont,&quot;Segoe UI&quot;,&quot;Noto Sans&quot;,Helvetica,Arial,sans-serif">
+<title>1. Votre modèle, avec son grand tableau de mots. 2. Il écrit des textes : code, maths, plusieurs langues. 3. Ils donnent un petit tableau, environ 8 fois moins d’octets à lire. 4. Deux résultats : un rapport et un nouveau fichier de modèle.</title>
+<path d="M0 1h720" stroke="#c9c9c9" stroke-width="1.5"/><text x="0" y="40" font-size="28" fill="#5e5e5e">1</text><text x="44" y="40" font-size="28" fill="#1a1a1a" font-weight="600">Votre modèle</text>
+<text x="44" y="78" font-size="25" fill="#5e5e5e">son grand tableau</text>
+<rect x="400" y="26" width="320" height="66" fill="#8a8a8a"/>
+<path d="M0 111h720" stroke="#c9c9c9" stroke-width="1.5"/><text x="0" y="150" font-size="28" fill="#5e5e5e">2</text><text x="44" y="150" font-size="28" fill="#1a1a1a" font-weight="600">Il écrit des textes</text>
+<text x="44" y="188" font-size="25" fill="#5e5e5e">code, maths, langues</text>
+<path d="M400 146h270M400 165h320M400 184h210M400 203h296" stroke="#8a8a8a" stroke-width="5"/>
+<path d="M0 221h720" stroke="#c9c9c9" stroke-width="1.5"/><text x="0" y="260" font-size="28" fill="#5e5e5e">3</text><text x="44" y="260" font-size="28" fill="#1a1a1a" font-weight="600">Un petit tableau</text>
+<text x="44" y="298" font-size="25" fill="#5e5e5e">environ 8 fois moins à lire</text>
+<rect x="400" y="246" width="40" height="66" fill="#1f5a43"/>
+<path d="M0 331h720" stroke="#c9c9c9" stroke-width="1.5"/><text x="0" y="370" font-size="28" fill="#5e5e5e">4</text><text x="44" y="370" font-size="28" fill="#1a1a1a" font-weight="600">Deux résultats</text>
+<text x="44" y="408" font-size="25" fill="#5e5e5e">le rapport</text>
+<text x="720" y="408" font-size="25" fill="#1a1a1a" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,&quot;Liberation Mono&quot;,monospace">build/report.json</text>
+<text x="44" y="446" font-size="25" fill="#5e5e5e">le nouveau modèle</text>
+<text x="720" y="446" font-size="25" fill="#1a1a1a" text-anchor="end" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,&quot;Liberation Mono&quot;,monospace">MODELE-silk.gguf</text>
+</svg>
