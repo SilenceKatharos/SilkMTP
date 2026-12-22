@@ -116,7 +116,7 @@ Les écritures rares gagnent beaucoup, et l'écriture latine ne perd rien qui co
 LLAMA_COARSE=0 llama-server ... --silk
 ```
 
-Dans chaque réponse, `timings.coarse_steps` compte les devinettes faites avec SilkHead. Le nombre de candidats et le filet de sécurité se règlent : voir l'[installation](install.md#5-couper-une-partie-ou-la-régler).
+Dans chaque réponse, `timings.coarse_steps` compte les devinettes faites avec SilkHead. Le nombre de candidats et le filet de sécurité se règlent : voir l'[installation](install.md#couper-une-partie-ou-la-régler).
 
 ## Le construire pour un autre modèle
 

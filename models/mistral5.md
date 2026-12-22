@@ -74,10 +74,13 @@ We built it with the [public tool](../tools/silkhead-build/README.md), from text
 
 ## Settings
 
-The same `--silk` switch as for [Qwen4](../docs/install.md). Its assistant's file will carry SilkHead, **its own stopping table** and its own cost for one more guessed word, so there will be nothing else to download:
+The same `--silk` switch as for [Qwen4](../docs/install.md); the [install page](../docs/install.md#mistral-5-nano) has the downloads and the sums. Its assistant's file will carry SilkHead, **its own stopping table** and its own cost for one more guessed word, so there will be nothing else to download:
 
 ```sh
-llama-server -m TARGET.gguf -md HEAD.gguf --silk -ngl 999 -ngld 999
+llama.cpp/build/bin/llama-server \
+  -m models/NemoChonk-Nano-95B-A7B-Preview-MXFP4.gguf \
+  -md models/Mistral-5-Nano-Preview-SilkMTP-head.gguf \
+  --silk -ngl 999 -ngld 999 --port 8080
 ```
 
 That file is not released yet. These speeds were measured without the last [engine](../docs/engine.md) improvements: `LLAMA_COARSE_LIST`, `LLAMA_MTP_CROP` and `GGML_VK_FIRST_SUBMIT_NODES`.

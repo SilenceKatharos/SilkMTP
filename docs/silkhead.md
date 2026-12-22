@@ -116,7 +116,7 @@ Rare scripts gain a lot, and Latin loses nothing that counts. Over all text, lea
 LLAMA_COARSE=0 llama-server ... --silk
 ```
 
-In each answer, `timings.coarse_steps` counts the guesses made with SilkHead. The number of candidates and the safety net can be adjusted: see [install](install.md#5-turn-a-part-off-or-adjust-it).
+In each answer, `timings.coarse_steps` counts the guesses made with SilkHead. The number of candidates and the safety net can be adjusted: see [install](install.md#turn-a-part-off-or-adjust-it).
 
 ## Build it for another model
 

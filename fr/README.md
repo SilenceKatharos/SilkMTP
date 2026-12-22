@@ -20,7 +20,7 @@ Les mêmes mesures, avec tous les modèles essayés jusqu’ici :
 <picture><source media="(prefers-color-scheme: dark)" srcset="../assets/promises-fr-dark.svg"><img src="../assets/promises-fr-light.svg" alt="Plus rapide, mot après mot. Même modèle, même qualité. Un seul réglage : --silk." width="520"></picture>
 </p>
 
-**Bon à savoir.** Toutes les vitesses sont mesurées sur une seule machine AMD Strix Halo, une demande à la fois : 52 questions pour Qwen4, 64 pour Mistral 5 Nano, où le MTP officiel est à son meilleur réglage. Aucune perte de qualité mesurable sur 20 160 tokens de textes humains, vérifié sur Qwen4. Tout est dans [les mesures](docs/benchmarks.md).
+**Bon à savoir.** Toutes les vitesses sont mesurées sur une seule machine AMD Strix Halo, une demande à la fois : 52 questions pour Qwen4, 64 pour Mistral 5 Nano, où le MTP officiel est à son meilleur réglage. Aucune perte de qualité mesurable sur 20 160 tokens de textes humains, vérifié sur Qwen4. Tout est dans [les mesures](docs/benchmarks.md). SilkHead a besoin de **Vulkan** : avec CUDA ou Metal, voyez [quel fichier prendre](docs/install.md#avant-de-commencer).
 
 ## Modèles pris en charge
 
@@ -54,10 +54,13 @@ Pour deviner un mot, l’assistant examinait tous ceux qu’il connaît. **SilkH
 
 ## Démarrage rapide
 
-[Compilez notre version de llama.cpp et téléchargez les deux fichiers](docs/install.md), puis lancez-la en une commande :
+[Compilez notre version de llama.cpp et téléchargez les deux fichiers](docs/install.md), puis lancez-la en une commande (depuis `~/silkmtp`, le dossier créé par la page d’installation) :
 
 ```sh
-llama-server -m CIBLE.gguf -md TETE.gguf --silk -ngl 999 -ngld 999
+llama.cpp/build/bin/llama-server \
+  -m models/UD-IQ4_XS/Qwen4-35B-A3B-UD-IQ4_XS-00001-of-00002.gguf \
+  -md models/Qwen4-35B-A3B-SilkMTP-head.gguf \
+  --silk -ngl 999 -ngld 999 --port 8080
 ```
 
 ## Pour aller plus loin

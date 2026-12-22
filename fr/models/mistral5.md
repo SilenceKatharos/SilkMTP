@@ -74,10 +74,13 @@ Nous l'avons construit avec l'[outil public](../tools/silkhead-build.md), à par
 
 ## Réglages
 
-Le même interrupteur `--silk` que pour [Qwen4](../docs/install.md). Le fichier de son assistant portera SilkHead, **sa propre table d'arrêt** et son propre coût pour un mot deviné de plus : il n'y aura rien d'autre à télécharger.
+Le même interrupteur `--silk` que pour [Qwen4](../docs/install.md) ; la [page d’installation](../docs/install.md#mistral-5-nano) donne les téléchargements et les sommes. Le fichier de son assistant portera SilkHead, **sa propre table d'arrêt** et son propre coût pour un mot deviné de plus : il n'y aura rien d'autre à télécharger.
 
 ```sh
-llama-server -m CIBLE.gguf -md TETE.gguf --silk -ngl 999 -ngld 999
+llama.cpp/build/bin/llama-server \
+  -m models/NemoChonk-Nano-95B-A7B-Preview-MXFP4.gguf \
+  -md models/Mistral-5-Nano-Preview-SilkMTP-head.gguf \
+  --silk -ngl 999 -ngld 999 --port 8080
 ```
 
 Ce fichier n'est pas encore publié. Ces vitesses ont été mesurées sans les dernières améliorations du [moteur](../docs/engine.md) : `LLAMA_COARSE_LIST`, `LLAMA_MTP_CROP` et `GGML_VK_FIRST_SUBMIT_NODES`.
