@@ -4,7 +4,7 @@
 
 [Version française](../fr/docs/install.md) · [Back to SilkMTP](../README.md)
 
-*These commands have not yet been replayed from a clean copy, and the published version has not yet run the real model on Strix Halo. The speeds in these pages come from our working version.*
+*This page was followed from start to finish, by pasting each block as it is, on Fedora 44 with a Strix Halo and the real model, and on Ubuntu 24.04 with a small test model and no graphics card. The speeds of the main results come from the published version; the gain of each part was measured earlier, on our working version.*
 
 <p>
 <picture><source media="(prefers-color-scheme: dark)" srcset="../assets/install-en-dark.svg"><img src="../assets/install-en-light.svg" alt="1. Build our version of llama.cpp. 2. Run it with --silk and the two files: the large model, 32 GB, and our assistant, 1.36 GB. 3. Check that guesses are accepted and that SilkHead is at work." width="520"></picture>
@@ -73,7 +73,9 @@ cmake --version | head -1; hf --version; jq --version
 vulkaninfo --summary | grep -E "deviceName|deviceType"
 ```
 
-You should see a line with `deviceName` that names your graphics chip. On Strix Halo, ours reads `AMD Radeon 8060S Graphics (RADV STRIX_HALO)`. If you see only `llvmpipe`, there is no graphics card for Vulkan: `--list-devices` will print `(none)` in step 1. **SilkMTP is only worth it with a Vulkan graphics card**: we measured it only there. Without one, you can still follow this page to try that everything starts (add `-ngl 0 -ngld 0` to the command of step 3), but the speed will mean nothing: without a real graphics card, SilkMTP can even be slower than without it. This is normal. See also [If it does not work](#if-it-does-not-work).
+`vulkaninfo` may also print a line with `llvmpipe` and some `WARNING` lines. This is normal as long as one line names your graphics chip. You should see a line with `deviceName` that names it. On Strix Halo, ours reads `AMD Radeon 8060S Graphics (RADV STRIX_HALO)`. If you see only `llvmpipe`, there is no graphics card for Vulkan: `--list-devices` will print `(none)` in step 1. **SilkMTP is only worth it with a Vulkan graphics card**: we measured it only there. Without one, you can still follow this page to try that everything starts (add `-ngl 0 -ngld 0` to the command of step 3), but the speed will mean nothing: without a real graphics card, SilkMTP can even be slower than without it. This is normal. See also [If it does not work](#if-it-does-not-work).
+
+`hf` may print a message that a new version exists (`hf update`): ignore it.
 
 **Make a working folder.** Everything below lives in it:
 
@@ -90,7 +92,7 @@ cd ~/silkmtp
 git clone --depth 1 --branch silk --single-branch https://github.com/SilenceKatharos/llama.cpp
 ```
 
-You should now have a folder `~/silkmtp/llama.cpp`. `--depth 1` takes only the latest version, not the whole history: the folder weighs about 215 MB, against about 473 MB of history alone. Build it:
+You should now have a folder `~/silkmtp/llama.cpp`. `--depth 1` takes only the latest version, not the whole history: the folder weighs about 255 MB, against about 473 MB of history alone. Build it:
 
 ```sh
 cd ~/silkmtp/llama.cpp
@@ -98,7 +100,7 @@ cmake -B build -DGGML_VULKAN=ON -DCMAKE_BUILD_TYPE=Release
 cmake --build build -j 8
 ```
 
-This took us 5 min 45 s on a 32-thread machine, and 6 min 36 s on a 6-core one. It prints a lot, with no progress bar. When it is done, the last lines say `Built target`. You may see a line `UI: download dist.tar.gz.sha256 ... failed` followed by `HF download succeeded`: this is normal.
+Expect about 4 to 7 minutes, depending on the machine (5 min 45 s on a 32-thread one, 6 min 36 s on a 6-core one). It prints a lot, with no progress bar. When it is done, the last lines say `Built target`. You may see a line `UI: download dist.tar.gz.sha256 ... failed` followed by `HF download succeeded`: this is normal.
 
 The build **downloads files**:
 
@@ -154,7 +156,7 @@ cd ~/silkmtp
 
 If a line says `FAILED`, run the `hf download` line of that file again: it resumes and repairs the file.
 
-**If you already have one of the files.** Skip the matching `hf download`. The folder `~/silkmtp/models` must hold the files with the exact names of the table above: `Qwen4-35B-A3B-SilkMTP-head.gguf` straight in it, and the two parts of the large model in a sub-folder `UD-IQ4_XS`. Copy or link them (for example `ln -s /home/you/models/UD-IQ4_XS ~/silkmtp/models/UD-IQ4_XS`, with your own path; `ls -lL` then shows the real sizes). Run the sum check: it tells you if your copies are the right ones.
+**If you already have one of the files.** Skip the matching `hf download`. (For the assistant's file: `ln -s /home/you/downloads/Qwen4-35B-A3B-SilkMTP-head.gguf ~/silkmtp/models/Qwen4-35B-A3B-SilkMTP-head.gguf`, with your own path.) The folder `~/silkmtp/models` must hold the files with the exact names of the table above: `Qwen4-35B-A3B-SilkMTP-head.gguf` straight in it, and the two parts of the large model in a sub-folder `UD-IQ4_XS`. Copy or link them (for example `ln -s /home/you/models/UD-IQ4_XS ~/silkmtp/models/UD-IQ4_XS`, with your own path; `ls -lL` then shows the real sizes). Run the sum check: it tells you if your copies are the right ones.
 
 ## Step 3. Start the server
 
@@ -209,7 +211,9 @@ You should see four numbers. Three of them must be above 0:
 | `draft_n` | above 0: the assistant made guesses |
 | `draft_n_accepted` | above 0: guesses are accepted |
 | `coarse_steps` | above 0: SilkHead is at work |
-| `predicted_per_second` | your speed |
+| `predicted_per_second` | the speed of this first request |
+
+The first request is slower than the next ones (40 tokens per second for our tester, 61 in another try). [Step 5](#step-5-measure-your-own-gain) gives the real speed.
 
 If a field says `null`, the server did not do that part: see [If it does not work](#if-it-does-not-work).
 
@@ -236,9 +240,9 @@ chmod +x ~/silkmtp/speed.sh
 ~/silkmtp/speed.sh
 ```
 
-You should see one line: `... tokens per second (mean of 5 requests)`. Write the number down.
+You should see one line: `... tokens per second (mean of 5 requests)`. Write the number down. On this same question, our tester on a Strix Halo measured **87.7 tokens per second with SilkMTP** and **57.8 without**: **+52%**.
 
-**Without SilkMTP.** Stop the server (the second one cannot start while the first still holds port 8080: the block waits for that), start the same large model alone, with the ordinary settings, and time it:
+**Without SilkMTP.** This block writes the messages of this server to `server-without.log`. Stop the server (the second one cannot start while the first still holds port 8080: the block waits for that), start the same large model alone, with the ordinary settings, and time it:
 
 ```sh
 cd ~/silkmtp
@@ -252,7 +256,7 @@ for i in $(seq 1 300); do case "$(ps -o stat= -p $(cat server.pid) 2>/dev/null)"
 ~/silkmtp/speed.sh
 ```
 
-Compare the two numbers. This is a quick check on one prompt. For a fair figure, use your own prompts, several times, alternating the two setups (see [tune for your machine](#tune-for-your-machine)).
+Compare the two numbers. **The gain depends on the text**: smaller on an explanation like this one, larger on code. On average, it is +88% on our 52 questions (see the [benchmarks](benchmarks.md#the-main-result)). If your gain is very far from these figures, see [If it does not work](#if-it-does-not-work). This is a quick check on one prompt. For a fair figure, use your own prompts, several times, alternating the two setups (see [tune for your machine](#tune-for-your-machine)).
 
 When you are done, stop the server:
 
@@ -296,7 +300,7 @@ Check the sums (each line must end with `OK`):
 ```sh
 cd ~/silkmtp/models
 sha256sum -c <<'EOT'
-2da025c27d34a3c4ef2eabb7bc8d6412eef2d83cbffd673e1f3aa844964c3bee  Mistral-5-Nano-Preview-SilkMTP-head.gguf
+a0c87ca914f56f5e6f7662add88d90a2867615b91ab5317f840d065c30811567  Mistral-5-Nano-Preview-SilkMTP-head.gguf
 ddd9c24d20d8d7b0d7c0a0f20a57f547eb09296ad45817645e0c3a2baa1d6347  NemoChonk-Nano-95B-A7B-Preview-MXFP4.gguf
 EOT
 cd ~/silkmtp

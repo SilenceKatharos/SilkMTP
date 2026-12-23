@@ -62,7 +62,7 @@ Ces deux vitesses ont été mesurées avec la version précédente du tri. La ve
 
 ### Sur un autre modèle : Mistral 5 Nano
 
-SilkHead a été conçu sur Qwen4. Nous l'avons ensuite construit pour l'assistant de Mistral, sans l'entraîner, et sans rien changer d'autre. Une demande à la fois, 64 questions :
+SilkHead a été conçu sur Qwen4. Nous l'avons ensuite construit pour l'assistant de Mistral, sans l'entraîner, et sans rien changer d'autre. Une demande à la fois, 64 questions, dans une séance à part (d'autres questions que sur la [page de Mistral](../models/mistral5.md) : ces vitesses ne se comparent pas à celles de cette page) :
 
 | | MTP officiel, meilleur réglage | avec SilkHead seul |
 |---|---|---|
@@ -70,7 +70,7 @@ SilkHead a été conçu sur Qwen4. Nous l'avons ensuite construit pour l'assista
 | un tour de devinettes et sa vérification | 48,4 ms | 41,6 ms |
 | lecture par devinette dans le tableau du dictionnaire | 856 Mo | environ 35 Mo |
 
-Les devinettes étaient les mêmes, et autant ont été acceptées : c'est du temps gagné pur. Le gain est plus grand que sur Qwen4 parce que ce tableau est bien plus lourd. Avec les autres parties de SilkMTP, le gain atteint [+20,4 %](../models/mistral5.md).
+Les devinettes étaient les mêmes, et autant ont été acceptées : c'est du temps gagné pur. Le gain est plus grand que sur Qwen4 parce que ce tableau est bien plus lourd. Avec les autres parties de SilkMTP, sur les questions et dans la séance de la [page de Mistral](../models/mistral5.md), le gain contre le meilleur MTP officiel atteint +22,9 %.
 
 **Limites.** Sur Qwen4, avec quatre demandes en même temps, un passage unique n'a montré aucun effet mesurable. Le hindi et le coréen, que le tri n'a jamais vus pendant sa construction, perdent environ 2 points.
 
@@ -143,7 +143,7 @@ Ce que nous avons appris :
 
 1. **Vérifier d'abord que cela vaut la peine.** Si le grand tableau est une petite partie de ce que lit l'assistant, il y a peu à gagner.
 2. **La variété compte plus que la quantité.** Au-delà d'environ 10 000 positions enregistrées, soit quelques dizaines de réponses, davantage de texte n'apporte rien de net. Du code, du JSON, des maths et plusieurs langues, si.
-3. **Ne jamais utiliser le grand tableau seul.** Sans textes enregistrés, le tri écarte 13 à 17 % des premiers choix.
+3. **Ne jamais utiliser le grand tableau seul.** Sans textes enregistrés, le tri écarte 13 à 16 % des premiers choix.
 4. **Utiliser des textes écrits par le modèle lui-même**, et lire la perte langue par langue, jamais en une seule moyenne.
 
 Le moteur doit encore savoir se servir du petit tableau. Notre version de llama.cpp le fait pour Qwen4 et Mistral 5 Nano. Détails : [silkhead-build](../tools/silkhead-build.md).

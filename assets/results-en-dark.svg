@@ -1,32 +1,37 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 410" width="720" height="410" role="img" aria-label="Bar chart, tokens per second. Qwen4-35B-A3B: 54.3 without MTP, 74.4 with its MTP, 98.7 with SilkMTP; 82% faster than without MTP, 33% faster than with its MTP. Mistral 5 Nano: 43.1 with its MTP, 51.7 with SilkMTP; 20% faster than with its MTP." font-family="-apple-system,BlinkMacSystemFont,&quot;Segoe UI&quot;,&quot;Noto Sans&quot;,Helvetica,Arial,sans-serif">
-<title>Bar chart, tokens per second. Qwen4-35B-A3B: 54.3 without MTP, 74.4 with its MTP, 98.7 with SilkMTP; 82% faster than without MTP, 33% faster than with its MTP. Mistral 5 Nano: 43.1 with its MTP, 51.7 with SilkMTP; 20% faster than with its MTP.</title>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 452" width="720" height="452" role="img" aria-label="Bar chart, tokens per second. Qwen4-35B-A3B: 58.3 without MTP, 78.0 with its MTP, 109.4 with SilkMTP; 88% faster than without MTP, 40% faster than with its MTP. Mistral 5 Nano: 33.6 without MTP, 42.8 with its MTP, 52.5 with SilkMTP; 59% faster than without MTP, 23% faster than with its MTP." font-family="-apple-system,BlinkMacSystemFont,&quot;Segoe UI&quot;,&quot;Noto Sans&quot;,Helvetica,Arial,sans-serif">
+<title>Bar chart, tokens per second. Qwen4-35B-A3B: 58.3 without MTP, 78.0 with its MTP, 109.4 with SilkMTP; 88% faster than without MTP, 40% faster than with its MTP. Mistral 5 Nano: 33.6 without MTP, 42.8 with its MTP, 52.5 with SilkMTP; 59% faster than without MTP, 23% faster than with its MTP.</title>
 <path d="M0 1h720" stroke="#ebebe8" stroke-width="1.5"/>
 <text x="0" y="38" font-size="28" fill="#ebebe8" font-weight="600">Qwen4-35B-A3B</text>
 <text x="0" y="84" font-size="25" fill="#a2a29e">Without MTP</text>
-<path d="M188 66h123.2v19h-123.2z" fill="#686864"/>
-<text x="323.2" y="86" font-size="29" fill="#ebebe8">54.3</text>
+<path d="M188 66h108.7v19h-108.7z" fill="#686864"/>
+<text x="308.7" y="86" font-size="29" fill="#ebebe8">58.3</text>
 <text x="0" y="126" font-size="25" fill="#a2a29e">With its MTP</text>
-<path d="M188 108h168.9v19h-168.9z" fill="#686864"/>
-<text x="368.9" y="128" font-size="29" fill="#ebebe8">74.4</text>
+<path d="M188 108h145.4v19h-145.4z" fill="#686864"/>
+<text x="345.4" y="128" font-size="29" fill="#ebebe8">78.0</text>
 <text x="0" y="168" font-size="25" fill="#ebebe8" font-weight="600">With SilkMTP</text>
-<path d="M188 150h224v19h-224z" fill="#66ab8b"/>
-<text x="424" y="170" font-size="29" fill="#ebebe8" font-weight="700">98.7</text>
+<path d="M188 150h204v19h-204z" fill="#66ab8b"/>
+<text x="404" y="170" font-size="29" fill="#ebebe8" font-weight="700">109.4</text>
 <path d="M188 58V178" stroke="#ebebe8" stroke-width="1.5"/>
-<text x="500" y="41" font-size="25" fill="#ebebe8"><tspan font-size="38" font-weight="700" letter-spacing="-1">82%</tspan> faster</text>
+<text x="500" y="41" font-size="25" fill="#ebebe8"><tspan font-size="38" font-weight="700" letter-spacing="-1">88%</tspan> faster</text>
 <text x="500" y="70" font-size="25" fill="#a2a29e">than without MTP</text>
-<text x="500" y="121" font-size="25" fill="#ebebe8"><tspan font-size="38" font-weight="700" letter-spacing="-1">33%</tspan> faster</text>
+<text x="500" y="121" font-size="25" fill="#ebebe8"><tspan font-size="38" font-weight="700" letter-spacing="-1">40%</tspan> faster</text>
 <text x="500" y="150" font-size="25" fill="#a2a29e">than with its MTP</text>
 <path d="M0 203h720" stroke="#43464b" stroke-width="1.5"/>
 <text x="0" y="240" font-size="28" fill="#ebebe8" font-weight="600">Mistral 5 Nano</text>
-<text x="0" y="286" font-size="25" fill="#a2a29e">With its MTP</text>
-<path d="M188 268h97.8v19h-97.8z" fill="#686864"/>
-<text x="297.8" y="288" font-size="29" fill="#ebebe8">43.1</text>
-<text x="0" y="328" font-size="25" fill="#ebebe8" font-weight="600">With SilkMTP</text>
-<path d="M188 310h117.3v19h-117.3z" fill="#66ab8b"/>
-<text x="317.3" y="330" font-size="29" fill="#ebebe8" font-weight="700">51.7</text>
-<path d="M188 260V338" stroke="#ebebe8" stroke-width="1.5"/>
-<text x="500" y="243" font-size="25" fill="#ebebe8"><tspan font-size="38" font-weight="700" letter-spacing="-1">20%</tspan> faster</text>
-<text x="500" y="272" font-size="25" fill="#a2a29e">than with its MTP</text>
-<path d="M0 363h720" stroke="#43464b" stroke-width="1.5"/>
-<text x="0" y="398" font-size="25" fill="#a2a29e">Tokens per second (words or pieces of words)</text>
+<text x="0" y="286" font-size="25" fill="#a2a29e">Without MTP</text>
+<path d="M188 268h62.7v19h-62.7z" fill="#686864"/>
+<text x="262.7" y="288" font-size="29" fill="#ebebe8">33.6</text>
+<text x="0" y="328" font-size="25" fill="#a2a29e">With its MTP</text>
+<path d="M188 310h79.8v19h-79.8z" fill="#686864"/>
+<text x="279.8" y="330" font-size="29" fill="#ebebe8">42.8</text>
+<text x="0" y="370" font-size="25" fill="#ebebe8" font-weight="600">With SilkMTP</text>
+<path d="M188 352h97.9v19h-97.9z" fill="#66ab8b"/>
+<text x="297.9" y="372" font-size="29" fill="#ebebe8" font-weight="700">52.5</text>
+<path d="M188 260V380" stroke="#ebebe8" stroke-width="1.5"/>
+<text x="500" y="243" font-size="25" fill="#ebebe8"><tspan font-size="38" font-weight="700" letter-spacing="-1">59%</tspan> faster</text>
+<text x="500" y="272" font-size="25" fill="#a2a29e">than without MTP</text>
+<text x="500" y="323" font-size="25" fill="#ebebe8"><tspan font-size="38" font-weight="700" letter-spacing="-1">23%</tspan> faster</text>
+<text x="500" y="352" font-size="25" fill="#a2a29e">than with its MTP</text>
+<path d="M0 405h720" stroke="#43464b" stroke-width="1.5"/>
+<text x="0" y="440" font-size="25" fill="#a2a29e">Tokens per second (words or pieces of words)</text>
 </svg>

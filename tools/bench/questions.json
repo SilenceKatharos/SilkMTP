@@ -1,0 +1,715 @@
+{
+ "about": "The 52 questions of the SilkMTP home-page comparison. Entries with messages are shipped here (sources and licences: NOTICE.md); entries with fetch are downloaded from their source by silkmtp_bench.py. sha256 = SHA-256 of the messages list written as compact JSON (separators , and :, no ASCII escaping), UTF-8.",
+ "mgsm_suffix": "\n\nEnd your reply with the final numeric answer alone on the last line, in the form: Answer: <number>",
+ "questions": [
+  {
+   "n": 0,
+   "id": "v3-code-codefeedback-03551",
+   "group": "code",
+   "lang": "en",
+   "thinking": false,
+   "sha256": "2d99ba48171856ac70ad6a2472d3732d2c4620ab7b5c061f6d1ec44b18aae81a",
+   "source": "CodeFeedback-Filtered-Instruction (Apache-2.0)",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Generate 1,000,000 random numbers between -10,000,000 and 10,000,000 using JavaScript. Then, sort the numbers in descending order. Finally, calculate the sum of all the numbers. Additionally, implement error handling to handle any potential errors that may occur during the sorting process."
+    }
+   ]
+  },
+  {
+   "n": 1,
+   "id": "v3-code-commitpackft-02770",
+   "group": "code",
+   "lang": "en",
+   "thinking": true,
+   "sha256": "dd50fd28bf736788fcbfd565565c2b3c63d9b463bc31222dac5b6a34065f4244",
+   "source": "CommitPackFT (MIT; commits under permissive licences)",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Here is the current content of `lib/VirtDate.js`:\n```javascript\nmodule.exports = VirtDate;\n\nfunction VirtDate(timeVirtualizer) {\n    this._timeVirtualizer = timeVirtualizer;\n    this._realDate = window.Date;\n    this._realDateNow = window.Date.now;\n    this._virtualized = false;\n};\n\nVirtDate.prototype.destroy = function() {\n    this.unVirtualize();\n    delete this._timeVirtualizer;\n    delete this._realDate;\n    delete this._realDateNow;\n    delete this._virtualized;\n};\n\nVirtDate.prototype.realNow = function() {\n    return this._realDateNow.call(this._realDate);\n};\n\nVirtDate.prototype.now = function() {\n    if (this._virtualized) {\n        return this._timeVirtualizer.getVirtTSMS();\n    } else {\n        return this._realDateNow.call(this._realDate);\n    }\n};\n\nVirtDate.prototype.virtualize = function() {\n    if (this._virtualized) { return; }\n    this._virtualized = true;\n    window.Date.now = this.now.bind(this);\n};\n\nVirtDate.prototype.unVirtualize = function() {\n    if (!this._virtualized) { return; }\n    this._virtualized = false;\n    window.Date.now = this._realDateNow;\n};\n```\n\nModify it as follows: Update method name from 'getVirtTSMS' to 'virtDateNow'\n\nReturn the complete updated file."
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "id": "v3-code-commitpackft-02924",
+   "group": "code",
+   "lang": "en",
+   "thinking": true,
+   "sha256": "3c4ad6721aaef281d3cbaccc7064e6af66a47317a37b9eb7fdd7fb26b5211b08",
+   "source": "CommitPackFT (MIT; commits under permissive licences)",
+   "messages": [
+    {
+     "role": "user",
+     "content": "The following file contains a bug.\n\nBug report: Fix this test for gcc-4.2.\n\n`test/C++Frontend/2007-05-23-TryFinally.cpp`:\n```cpp\n// RUN: %llvmgxx %s -S -emit-llvm -O2 -o - | ignore grep _Unwind_Resume | \\\n// RUN:   wc -l | grep {\\[02\\]}\n\nstruct One { };\nstruct Two { };\n\nvoid handle_unexpected () {\n  try\n  {\n    throw;\n  }\n  catch (One &)\n  {\n    throw Two ();\n  }\n}\n```\n\nExplain the cause briefly, then give the corrected code."
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "id": "v3-code-commitpackft-03245",
+   "group": "code",
+   "lang": "en",
+   "thinking": false,
+   "sha256": "5579d3ba03c5d4930f816ba8b3c844e58536f7abf01fe71e06d54fc3345e2173",
+   "source": "CommitPackFT (MIT; commits under permissive licences)",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Here is the current content of `smuggler-sample/src/androidTest/kotlin/io/mironov/smuggler/sample/SmugglerGenerator.kt`:\n```kotlin\npackage io.mironov.smuggler.sample\n\nimport java.util.Random\n\nclass SmugglerGenerator(private val seed: Long) {\n  private val random = Random(seed)\n\n  fun nextBoolean(): Boolean {\n    return random.nextBoolean()\n  }\n\n  fun nextInt(): Int {\n    return random.nextInt()\n  }\n\n  fun nextLong(): Long {\n    return random.nextLong()\n  }\n\n  fun nextFloat(): Float {\n    return random.nextFloat()\n  }\n\n  fun nextDouble(): Double {\n    return random.nextDouble()\n  }\n\n  fun nextShort(): Short {\n    return random.nextInt().toShort()\n  }\n\n  fun nextByte(): Byte {\n    return random.nextInt().toByte()\n  }\n\n  fun nextChar(): Char {\n    return random.nextInt().toChar()\n  }\n\n  fun nextString(): String {\n    val length = random.nextInt(25)\n    val builder = StringBuilder(length)\n\n    for (i in 0..length - 1) {\n      builder.append(nextChar())\n    }\n\n    return builder.toString()\n  }\n}\n```\n\nModify it as follows: Introduce generator methods for arrays\n\nReturn the complete updated file."
+    }
+   ]
+  },
+  {
+   "n": 4,
+   "id": "v3-code-commitpackft-03339",
+   "group": "code",
+   "lang": "en",
+   "thinking": false,
+   "sha256": "93d5552e7e4de0102703f177e389ef0ee60e2cb397c9de453d82ea5d43cef29e",
+   "source": "CommitPackFT (MIT; commits under permissive licences)",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Here is the current content of `src/Main.hs`:\n```haskell\nmodule Main where\n\nimport Idris.Core.TT\nimport Idris.AbsSyntax\nimport Idris.ElabDecls\nimport Idris.REPL\n\nimport IRTS.Compiler\nimport IRTS.CodegenPython\n\nimport System.Environment\nimport System.Exit\n\nimport Paths_idris_python\n\ndata Opts = Opts { inputs :: [FilePath],\n                   output :: FilePath }\n\nshowUsage = do putStrLn \"Usage: idris-python <ibc-files> [-o <output-file>]\"\n               exitWith ExitSuccess\n\ngetOpts :: IO Opts\ngetOpts = do xs <- getArgs\n             return $ process (Opts [] \"a.py\") xs\n  where\n    process opts (\"-o\":o:xs) = process (opts { output = o }) xs\n    process opts (\"--yes-really\":xs) = process opts xs -- TODO\n    process opts (x:xs) = process (opts { inputs = x:inputs opts }) xs\n    process opts [] = opts\n\nc_main :: Opts -> Idris ()\nc_main opts = do elabPrims\n                 loadInputs (inputs opts) Nothing\n                 mainProg <- elabMain\n                 ir <- compile (Via \"python\") (output opts) (Just mainProg)\n                 runIO $ codegenPython ir\n\nmain :: IO ()\nmain = do opts <- getOpts\n          if (null (inputs opts)) \n             then showUsage\n             else runMain (c_main opts)\n```\n\nModify it as follows: Update arguments to Via in main\n\nReturn the complete updated file."
+    }
+   ]
+  },
+  {
+   "n": 5,
+   "id": "v3-code-commitpackft-03388",
+   "group": "code",
+   "lang": "en",
+   "thinking": true,
+   "sha256": "ad717c241dc4cca0e0fb7b18383c485301ce9ef58485d708a17f8e6a2554ee00",
+   "source": "CommitPackFT (MIT; commits under permissive licences)",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Here is the current content of `kong/plugins/log_serializers/basic.lua`:\n```lua\nlocal _M = {}\n\nfunction _M.serialize(ngx)\n  return {\n    request = {\n      uri = ngx.var.request_uri,\n      request_uri = ngx.var.scheme..\"://\"..ngx.var.host..\":\"..ngx.var.server_port..ngx.var.request_uri,\n      querystring = ngx.req.get_uri_args(), -- parameters, as a table\n      method = ngx.req.get_method(), -- http method\n      headers = ngx.req.get_headers(),\n      size = ngx.var.request_length\n    },\n    response = {\n      status = ngx.status,\n      headers = ngx.resp.get_headers(),\n      size = ngx.var.bytes_sent\n    },\n    latencies = {\n      kong = (ngx.ctx.kong_processing_access or 0) +\n             (ngx.ctx.kong_processing_header_filter or 0) +\n             (ngx.ctx.kong_processing_body_filter or 0),\n      proxy = ngx.var.upstream_response_time * 1000,\n      request = ngx.var.request_time * 1000\n    },\n    authenticated_entity = ngx.ctx.authenticated_entity,\n    api = ngx.ctx.api,\n    client_ip = ngx.var.remote_addr,\n    started_at = ngx.req.start_time() * 1000\n  }\nend\n\nreturn _M\n```\n\nModify it as follows: Add body data in logging\n\nReturn the complete updated file."
+    }
+   ]
+  },
+  {
+   "n": 6,
+   "id": "v3-langue-aya-00071",
+   "group": "langues",
+   "lang": "uk",
+   "thinking": false,
+   "sha256": "72bf0c93508ddc1842a805c9437f6d978b485086c2e2f8b337237a9c23c5fedb",
+   "source": "Aya Dataset (Apache-2.0)",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Кого Шевченко називає \"Фастівський полковник\"?"
+    }
+   ]
+  },
+  {
+   "n": 7,
+   "id": "v3-langue-aya-00311",
+   "group": "langues",
+   "lang": "ko",
+   "thinking": false,
+   "sha256": "cf2586a2ace6d551dbbbc1d64bf4124d4353c592444e94a47966306ceb3714ff",
+   "source": "Aya Dataset (Apache-2.0)",
+   "messages": [
+    {
+     "role": "user",
+     "content": "리그1을 왜 리그앙이라 부르나요"
+    }
+   ]
+  },
+  {
+   "n": 8,
+   "id": "v3-langue-aya-00744",
+   "group": "langues",
+   "lang": "hi",
+   "thinking": true,
+   "sha256": "fa260898c72946c4fbfcb10c10cd6a5fe44cc203823c7a76a16eac9eff4f4cfc",
+   "source": "Aya Dataset (Apache-2.0)",
+   "messages": [
+    {
+     "role": "user",
+     "content": "संविधान के अनुच्छेद 245 और 246 में क्या अंतर है?"
+    }
+   ]
+  },
+  {
+   "n": 9,
+   "id": "v3-langue-aya-00822",
+   "group": "langues",
+   "lang": "hi",
+   "thinking": false,
+   "sha256": "5975243cc030581d43eb88f96e25a93c0c053c1d953b313bef0f7086aa06819f",
+   "source": "Aya Dataset (Apache-2.0)",
+   "messages": [
+    {
+     "role": "user",
+     "content": "वाक्यांश 1: काउंसलर होरेस मस्प्रैट का इस्तीफा (पार्टी?, सेंट पीटर, 15 अप्रैल, 1908 को रिपोर्ट किया गया) 2 जून, 1909 को परिषद के लिए चुना गया था । वाक्यांश 2: काउंसिलर होरेस मस्प्रैट (पार्टी?, सेंट पीटर, 15 अप्रैल, 1908 को निर्वाचित) के इस्तीफे की सूचना 2 जून 1909 को काउंसिल को दी गई थी। प्रश्न: क्या वाक्य 1 और वाक्य 2 एक ही अर्थ व्यक्त करते हैं? हाँ या नहीं?"
+    }
+   ]
+  },
+  {
+   "n": 10,
+   "id": "v3-langue-aya-01548",
+   "group": "langues",
+   "lang": "es",
+   "thinking": false,
+   "sha256": "4c4f11f7ac9d55dcbfe7f7d135e50cd5e3de7c6111f0aefc92dc96dbebf93580",
+   "source": "Aya Dataset (Apache-2.0)",
+   "messages": [
+    {
+     "role": "user",
+     "content": "¿Cómo resulta emigrar desde Latinoamérica a Europa?"
+    }
+   ]
+  },
+  {
+   "n": 11,
+   "id": "v3-langue-aya-01721",
+   "group": "langues",
+   "lang": "en",
+   "thinking": false,
+   "sha256": "72ecc56367cbf2e17ac4cd538fef6c9b16567d5bbfdf39fd3e9d8a5fad3c6f79",
+   "source": "Aya Dataset (Apache-2.0)",
+   "messages": [
+    {
+     "role": "user",
+     "content": "I am going to the park. I should bring an umbrella because it is raining. Yes or No?"
+    }
+   ]
+  },
+  {
+   "n": 12,
+   "id": "v3-langue-oasst2-01943",
+   "group": "langues",
+   "lang": "es",
+   "thinking": false,
+   "sha256": "77f13eab7ecac50bc307fcf51e1f0946ebcf55b843256f599994407012fb8cd6",
+   "source": "OpenAssistant oasst2 (Apache-2.0)",
+   "messages": [
+    {
+     "role": "user",
+     "content": "¿Qué debo hacer para obtener una visa de trabajo en Estados Unidos siendo guatemalteco?"
+    }
+   ]
+  },
+  {
+   "n": 13,
+   "id": "v3-langue-oasst2-01965",
+   "group": "langues",
+   "lang": "en",
+   "thinking": false,
+   "sha256": "61fe832f767ab030110cfbf0560f1ddb0270c8ad0a3d516d3dde2d5e5f69e479",
+   "source": "OpenAssistant oasst2 (Apache-2.0)",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Hey buddy... What up?"
+    }
+   ]
+  },
+  {
+   "n": 14,
+   "id": "long-8k-en-0",
+   "group": "long-8k",
+   "lang": "en",
+   "thinking": false,
+   "sha256": "3a6f6d0fe3448b8d5b6757e3ca2ef02317758f9229e5aaba837fb2b96ea33ce7",
+   "source": "Project Gutenberg (public domain)",
+   "messages": [
+    {
+     "role": "user",
+     "content": "“Hate you! I was angry, perhaps, at first, but my anger soon began to\ntake a proper direction.”\n\n“I am almost afraid of asking what you thought of me when we met at\nPemberley. You blamed me for coming?”\n\n“No, indeed, I felt nothing but surprise.”\n\n“Your surprise could not be greater than _mine_ in being noticed by you.\nMy conscience told me that I deserved no extraordinary politeness, and I\nconfess that I did not expect to receive _more_ than my due.”\n\n“My object _then_,” replied Darcy, “was to show you, by every civility\nin my power, that I was not so mean as to resent the past; and I hoped\nto obtain your forgiveness, to lessen your ill opinion, by letting you\nsee that your reproofs had been attended to. How soon any other wishes\nintroduced themselves, I can hardly tell, but I believe in about half\nan hour after I had seen you.”\n\nHe then told her of Georgiana’s delight in her acquaintance, and of her\ndisappointment at its sudden interruption; which naturally leading to\nthe cause of that interruption, she soon learnt that his resolution of\nfollowing her from Derbyshire in quest of her sister had been formed\nbefore he quitted the inn, and that his gravity and thoughtfulness there\nhad arisen from no other struggles than what such a purpose must\ncomprehend.\n\nShe expressed her gratitude again, but it was too painful a subject to\neach to be dwelt on farther.\n\nAfter walking several miles in a leisurely manner, and too busy to know\nanything about it, they found at last, on examining their watches, that\nit was time to be at home.\n\n“What could have become of Mr. Bingley and Jane?” was a wonder which\nintroduced the discussion of _their_ affairs. Darcy was delighted with\ntheir engagement; his friend had given him the earliest information of\nit.\n\n“I must ask whether you were surprised?” said Elizabeth.\n\n“Not at all. When I went away, I felt that it would soon happen.”\n\n“That is to say, you had given your permission. I guessed as much.” And\nthough he exclaimed at the term, she found that it had been pretty much\nthe case.\n\n“On the evening before my going to London,” said he, “I made a\nconfession to him, which I believe I ought to have made long ago. I told\nhim of all that had occurred to make my former interference in his\naffairs absurd and impertinent. His surprise was great. He had never had\nthe slightest suspicion. I told him, moreover, that I believed myself\nmistaken in supposing, as I had done, that your sister was indifferent\nto him; and as I could easily perceive that his attachment to her was\nunabated, I felt no doubt of their happiness together.”\n\nElizabeth could not help smiling at his easy manner of directing his\nfriend.\n\n“Did you speak from your own observation,” said she, “when you told him\nthat my sister loved him, or merely from my information last spring?”\n\n“From the former. I had narrowly observed her, during the two visits\nwhich I had lately made her here; and I was convinced of her affection.”\n\n“And your assurance of it, I suppose, carried immediate conviction to\nhim.”\n\n“It did. Bingley is most unaffectedly modest. His diffidence had\nprevented his depending on his own judgment in so anxious a case, but\nhis reliance on mine made everything easy. I was obliged to confess one\nthing, which for a time, and not unjustly, offended him. I could not\nallow myself to conceal that your sister had been in town three months\nlast winter, that I had known it, and purposely kept it from him. He was\nangry. But his anger, I am persuaded, lasted no longer than he remained\nin any doubt of your sister’s sentiments. He has heartily forgiven me\nnow.”\n\nElizabeth longed to observe that Mr. Bingley had been a most delightful\nfriend; so easily guided that his worth was invaluable; but she checked\nherself. She remembered that he had yet to learn to be laughed at, and\nit was rather too early to begin. In anticipating the happiness of\nBingley, which of course was to be inferior only to his own, he\ncontinued the conversation till they reached the house. In the hall they\nparted.\n\n[Illustration:\n\n     “Unable to utter a syllable”\n\n[_Copyright 1894 by George Allen._]]\n\nCHAPTER LIX.\n\n[Illustration]\n\n“My dear Lizzy, where can you have been walking to?” was a question\nwhich Elizabeth received from Jane as soon as she entered the room, and\nfrom all the others when they sat down to table. She had only to say in\nreply, that they had wandered about till she was beyond her own\nknowledge. She coloured as she spoke; but neither that, nor anything\nelse, awakened a suspicion of the truth.\n\nThe evening passed quietly, unmarked by anything extraordinary. The\nacknowledged lovers talked and laughed; the unacknowledged were silent.\nDarcy was not of a disposition in which happiness overflows in mirth;\nand Elizabeth, agitated and confused, rather _knew_ that she was happy\nthan _felt_ herself to be so; for, besides the immediate embarrassment,\nthere were other evils before her. She anticipated what would be felt in\nthe family when her situation became known: she was aware that no one\nliked him but Jane; and even feared that with the others it was a\n_dislike_ which not all his fortune and consequence might do away.\n\nAt night she opened her heart to Jane. Though suspicion was very far\nfrom Miss Bennet’s general habits, she was absolutely incredulous here.\n\n“You are joking, Lizzy. This cannot be! Engaged to Mr. Darcy! No, no,\nyou shall not deceive me: I know it to be impossible.”\n\n“This is a wretched beginning, indeed! My sole dependence was on you;\nand I am sure nobody else will believe me, if you do not. Yet, indeed, I\nam in earnest. I speak nothing but the truth. He still loves me, and we\nare engaged.”\n\nJane looked at her doubtingly. “Oh, Lizzy! it cannot be. I know how much\nyou dislike him.”\n\n“You know nothing of the matter. _That_ is all to be forgot. Perhaps I\ndid not always love him so well as I do now; but in such cases as these\na good memory is unpardonable. This is the last time I shall ever\nremember it myself.”\n\nMiss Bennet still looked all amazement. Elizabeth again, and more\nseriously, assured her of its truth.\n\n“Good heaven! can it be really so? Yet now I must believe you,” cried\nJane. “My dear, dear Lizzy, I would, I do congratulate you; but are you\ncertain--forgive the question--are you quite certain that you can be\nhappy with him?”\n\n“There can be no doubt of that. It is settled between us already that we\nare to be the happiest couple in the world. But are you pleased, Jane?\nShall you like to have such a brother?”\n\n“Very, very much. Nothing could give either Bingley or myself more\ndelight. But we considered it, we talked of it as impossible. And do you\nreally love him quite well enough? Oh, Lizzy! do anything rather than\nmarry without affection. Are you quite sure that you feel what you ought\nto do?”\n\n“Oh, yes! You will only think I feel _more_ than I ought to do when I\ntell you all.”\n\n“What do you mean?”\n\n“Why, I must confess that I love him better than I do Bingley. I am\nafraid you will be angry.”\n\n“My dearest sister, now be, _be_ serious. I want to talk very seriously.\nLet me know everything that I am to know without delay. Will you tell me\nhow long you have loved him?”\n\n“It has been coming on so gradually, that I hardly know when it began;\nbut I believe I must date it from my first seeing his beautiful grounds\nat Pemberley.”\n\nAnother entreaty that she would be serious, however, produced the\ndesired effect; and she soon satisfied Jane by her solemn assurances of\nattachment. When convinced on that article, Miss Bennet had nothing\nfurther to wish.\n\n“Now I am quite happy,” said she, “for you will be as happy as myself. I\nalways had a value for him. Were it for nothing but his love of you, I\nmust always have esteemed him; but now, as Bingley’s friend and your\nhusband, there can be only Bingley and yourself more dear to me. But,\nLizzy, you have been very sly, very reserved with me. How little did you\ntell me of what passed at Pemberley and Lambton! I owe all that I know\nof it to another, not to you.”\n\nElizabeth told her the motives of her secrecy. She had been unwilling to\nmention Bingley; and the unsettled state of her own feelings had made\nher equally avoid the name of his friend: but now she would no longer\nconceal from her his share in Lydia’s marriage. All was acknowledged,\nand half the night spent in conversation.\n\n“Good gracious!” cried Mrs. Bennet, as she stood at a window the next\nmorning, “if that disagreeable Mr. Darcy is not coming here again with\nour dear Bingley! What can he mean by being so tiresome as to be always\ncoming here? I had no notion but he would go a-shooting, or something or\nother, and not disturb us with his company. What shall we do with him?\nLizzy, you must walk out with him again, that he may not be in Bingley’s\nway.”\n\nElizabeth could hardly help laughing at so convenient a proposal; yet\nwas really vexed that her mother should be always giving him such an\nepithet.\n\nAs soon as they entered, Bingley looked at her so expressively, and\nshook hands with such warmth, as left no doubt of his good information;\nand he soon afterwards said aloud, “Mrs. Bennet, have you no more lanes\nhereabouts in which Lizzy may lose her way again to-day?”\n\n“I advise Mr. Darcy, and Lizzy, and Kitty,” said Mrs. Bennet, “to walk\nto Oakham Mount this morning. It is a nice long walk, and Mr. Darcy has\nnever seen the view.”\n\n“It may do very well for the others,” replied Mr. Bingley; “but I am\nsure it will be too much for Kitty. Won’t it, Kitty?”\n\nKitty owned that she had rather stay at home. Darcy professed a great\ncuriosity to see the view from the Mount, and Elizabeth silently\nconsented. As she went upstairs to get ready, Mrs. Bennet followed her,\nsaying,--\n\n“I am quite sorry, Lizzy, that you should be forced to have that\ndisagreeable man all to yourself; but I hope you will not mind it. It is\nall for Jane’s sake, you know; and there is no occasion for talking to\nhim except just now and then; so do not put yourself to inconvenience.”\n\nDuring their walk, it was resolved that Mr. Bennet’s consent should be\nasked in the course of the evening: Elizabeth reserved to herself the\napplication for her mother’s. She could not determine how her mother\nwould take it; sometimes doubting whether all his wealth and grandeur\nwould be enough to overcome her abhorrence of the man; but whether she\nwere violently set against the match, or violently delighted with it, it\nwas certain that her manner would be equally ill adapted to do credit to\nher sense; and she could no more bear that Mr. Darcy should hear the\nfirst raptures of her joy, than the first vehemence of her\ndisapprobation.\n\nIn the evening, soon after Mr. Bennet withdrew to the library, she saw\nMr. Darcy rise also and follow him, and her agitation on seeing it was\nextreme. She did not fear her father’s opposition, but he was going to\nbe made unhappy, and that it should be through her means; that _she_,\nhis favourite child, should be distressing him by her choice, should be\nfilling him with fears and regrets in disposing of her, was a wretched\nreflection, and she sat in misery till Mr. Darcy appeared again, when,\nlooking at him, she was a little relieved by his smile. In a few minutes\nhe approached the table where she was sitting with Kitty; and, while\npretending to admire her work, said in a whisper, “Go to your father; he\nwants you in the library.” She was gone directly.\n\nHer father was walking about the room, looking grave and anxious.\n“Lizzy,” said he, “what are you doing? Are you out of your senses to be\naccepting this man? Have not you always hated him?”\n\nHow earnestly did she then wish that her former opinions had been more\nreasonable, her expressions more moderate! It would have spared her from\nexplanations and professions which it was exceedingly awkward to give;\nbut they were now necessary, and she assured him, with some confusion,\nof her attachment to Mr. Darcy.\n\n“Or, in other words, you are determined to have him. He is rich, to be\nsure, and you may have more fine clothes and fine carriages than Jane.\nBut will they make you happy?”\n\n“Have you any other objection,” said Elizabeth, “than your belief of my\nindifference?”\n\n“None at all. We all know him to be a proud, unpleasant sort of man; but\nthis would be nothing if you really liked him.”\n\n“I do, I do like him,” she replied, with tears in her eyes; “I love him.\nIndeed he has no improper pride. He is perfectly amiable. You do not\nknow what he really is; then pray do not pain me by speaking of him in\nsuch terms.”\n\n“Lizzy,” said her father, “I have given him my consent. He is the kind\nof man, indeed, to whom I should never dare refuse anything, which he\ncondescended to ask. I now give it to _you_, if you are resolved on\nhaving him. But let me advise you to think better of it. I know your\ndisposition, Lizzy. I know that you could be neither happy nor\nrespectable, unless you truly esteemed your husband, unless you looked\nup to him as a superior. Your lively talents would place you in the\ngreatest danger in an unequal marriage. You could scarcely escape\ndiscredit and misery. My child, let me not have the grief of seeing\n_you_ unable to respect your partner in life. You know not what you are\nabout.”\n\nElizabeth, still more affected, was earnest and solemn in her reply;\nand, at length, by repeated assurances that Mr. Darcy was really the\nobject of her choice, by explaining the gradual change which her\nestimation of him had undergone, relating her absolute certainty that\nhis affection was not the work of a day, but had stood the test of many\nmonths’ suspense, and enumerating with energy all his good qualities,\nshe did conquer her father’s incredulity, and reconcile him to the\nmatch.\n\n“Well, my dear,” said he, when she ceased speaking, “I have no more to\nsay. If this be the case, he deserves you. I could not have parted with\nyou, my Lizzy, to anyone less worthy.”\n\nTo complete the favourable impression, she then told him what Mr. Darcy\nhad voluntarily done for Lydia. He heard her with astonishment.\n\n“This is an evening of wonders, indeed! And so, Darcy did everything;\nmade up the match, gave the money, paid the fellow’s debts, and got him\nhis commission! So much the better. It will save me a world of trouble\nand economy. Had it been your uncle’s doing, I must and _would_ have\npaid him; but these violent young lovers carry everything their own\nway. I shall offer to pay him to-morrow, he will rant and storm about\nhis love for you, and there will be an end of the matter.”\n\nHe then recollected her embarrassment a few days before on his reading\nMr. Collins’s letter; and after laughing at her some time, allowed her\nat last to go, saying, as she quitted the room, “If any young men come\nfor Mary or Kitty, send them in, for I am quite at leisure.”\n\nElizabeth’s mind was now relieved from a very heavy weight; and, after\nhalf an hour’s quiet reflection in her own room, she was able to join\nthe others with tolerable composure. Everything was too recent for\ngaiety, but the evening passed tranquilly away; there was no longer\nanything material to be dreaded, and the comfort of ease and familiarity\nwould come in time.\n\nWhen her mother went up to her dressing-room at night, she followed her,\nand made the important communication. Its effect was most extraordinary;\nfor, on first hearing it, Mrs. Bennet sat quite still, and unable to\nutter a syllable. Nor was it under many, many minutes, that she could\ncomprehend what she heard, though not in general backward to credit what\nwas for the advantage of her family, or that came in the shape of a\nlover to any of them. She began at length to recover, to fidget about in\nher chair, get up, sit down again, wonder, and bless herself.\n\n“Good gracious! Lord bless me! only think! dear me! Mr. Darcy! Who would\nhave thought it? And is it really true? Oh, my sweetest Lizzy! how rich\nand how great you will be! What pin-money, what jewels, what carriages\nyou will have! Jane’s is nothing to it--nothing at all. I am so\npleased--so happy. Such a charming man! so handsome! so tall! Oh, my\ndear Lizzy! pray apologize for my having disliked him so much before. I\nhope he will overlook it. Dear, dear Lizzy. A house in town! Everything\nthat is charming! Three daughters married! Ten thousand a year! Oh,\nLord! what will become of me? I shall go distracted.”\n\nThis was enough to prove that her approbation need not be doubted; and\nElizabeth, rejoicing that such an effusion was heard only by herself,\nsoon went away. But before she had been three minutes in her own room,\nher mother followed her.\n\n“My dearest child,” she cried, “I can think of nothing else. Ten\nthousand a year, and very likely more! ’Tis as good as a lord! And a\nspecial licence--you must and shall be married by a special licence.\nBut, my dearest love, tell me what dish Mr. Darcy is particularly fond\nof, that I may have it to-morrow.”\n\nThe access code of the vault is 3696-TRX.\n\nThis was a sad omen of what her mother’s behaviour to the gentleman\nhimself might be; and Elizabeth found that, though in the certain\npossession of his warmest affection, and secure of her relations’\nconsent, there was still something to be wished for. But the morrow\npassed off much better than she expected; for Mrs. Bennet luckily stood\nin such awe of her intended son-in-law, that she ventured not to speak\nto him, unless it was in her power to offer him any attention, or mark\nher deference for his opinion.\n\nElizabeth had the satisfaction of seeing her father taking pains to get\nacquainted with him; and Mr. Bennet soon assured her that he was rising\nevery hour in his esteem.\n\n“I admire all my three sons-in-law highly,” said he. “Wickham, perhaps,\nis my favourite; but I think I shall like _your_ husband quite as well\nas Jane’s.”\n\n[Illustration:\n\n“The obsequious civility.”\n\n[_Copyright 1894 by George Allen._]]\n\nCHAPTER LX.\n\n[Illustration]\n\nElizabeth’s spirits soon rising to playfulness again, she wanted Mr.\nDarcy to account for his having ever fallen in love with her. “How could\nyou begin?” said she. “I can comprehend your going on charmingly, when\nyou had once made a beginning; but what could set you off in the first\nplace?”\n\n“I cannot fix on the hour, or the spot, or the look, or the words, which\nlaid the foundation. It is too long ago. I was in the middle before I\nknew that I _had_ begun.”\n\n“My beauty you had early withstood, and as for my manners--my behaviour\nto _you_ was at least always bordering on the uncivil, and I never spoke\nto you without rather wishing to give you pain than not. Now, be\nsincere; did you admire me for my impertinence?”\n\n“For the liveliness of your mind I did.”\n\n“You may as well call it impertinence at once. It was very little less.\nThe fact is, that you were sick of civility, of deference, of officious\nattention. You were disgusted with the women who were always speaking,\nand looking, and thinking for _your_ approbation alone. I roused and\ninterested you, because I was so unlike _them_. Had you not been really\namiable you would have hated me for it: but in spite of the pains you\ntook to disguise yourself, your feelings were always noble and just; and\nin your heart you thoroughly despised the persons who so assiduously\ncourted you. There--I have saved you the trouble of accounting for it;\nand really, all things considered, I begin to think it perfectly\nreasonable. To be sure you know no actual good of me--but nobody thinks\nof _that_ when they fall in love.”\n\n“Was there no good in your affectionate behaviour to Jane, while she was\nill at Netherfield?”\n\n“Dearest Jane! who could have done less for her? But make a virtue of it\nby all means. My good qualities are under your protection, and you are\nto exaggerate them as much as possible; and, in return, it belongs to me\nto find occasions for teasing and quarrelling with you as often as may\nbe; and I shall begin directly, by asking you what made you so unwilling\nto come to the point at last? What made you so shy of me, when you\nfirst called, and afterwards dined here? Why, especially, when you\ncalled, did you look as if you did not care about me?”\n\n“Because you were grave and silent, and gave me no encouragement.”\n\n“But I was embarrassed.”\n\n“And so was I.”\n\n“You might have talked to me more when you came to dinner.”\n\n“A man who had felt less might.”\n\n“How unlucky that you should have a reasonable answer to give, and that\nI should be so reasonable as to admit it! But I wonder how long you\n_would_ have gone on, if you had been left to yourself. I wonder when\nyou _would_ have spoken if I had not asked you! My resolution of\nthanking you for your kindness to Lydia had certainly great effect. _Too\nmuch_, I am afraid; for what becomes of the moral, if our comfort\nsprings from a breach of promise, for I ought not to have mentioned the\nsubject? This will never do.”\n\n“You need not distress yourself. The moral will be perfectly fair. Lady\nCatherine’s unjustifiable endeavours to separate us were the means of\nremoving all my doubts. I am not indebted for my present happiness to\nyour eager desire of expressing your gratitude. I was not in a humour to\nwait for an opening of yours. My aunt’s intelligence had given me hope,\nand I was determined at once to know everything.”\n\n“Lady Catherine has been of infinite use, which ought to make her happy,\nfor she loves to be of use. But tell me, what did you come down to\nNetherfield for? Was it merely to ride to Longbourn and be embarrassed?\nor had you intended any more serious consequences?”\n\n“My real purpose was to see _you_, and to judge, if I could, whether I\nmight ever hope to make you love me. My avowed one, or what I avowed to\nmyself, was to see whether your sister was still partial to Bingley, and\nif she were, to make the confession to him which I have since made.”\n\n“Shall you ever have courage to announce to Lady Catherine what is to\nbefall her?”\n\n“I am more likely to want time than courage, Elizabeth. But it ought to\nbe done; and if you will give me a sheet of paper it shall be done\ndirectly.”\n\n“And if I had not a letter to write myself, I might sit by you, and\nadmire the evenness of your writing, as another young lady once did. But\nI have an aunt, too, who must not be longer neglected.”\n\nFrom an unwillingness to confess how much her intimacy with Mr. Darcy\nhad been overrated, Elizabeth had never yet answered Mrs. Gardiner’s\nlong letter; but now, having _that_ to communicate which she knew would\nbe most welcome, she was almost ashamed to find that her uncle and aunt\nhad already lost three days of happiness, and immediately wrote as\nfollows:--\n\n“I would have thanked you before, my dear aunt, as I ought to have done,\nfor your long, kind, satisfactory detail of particulars; but, to say the\ntruth, I was too cross to write. You supposed more than really existed.\nBut _now_ suppose as much as you choose; give a loose to your fancy,\nindulge your imagination in every possible flight which the subject will\nafford, and unless you believe me actually married, you cannot greatly\nerr. You must write again very soon, and praise him a great deal more\nthan you did in your last. I thank you again and again, for not going to\nthe Lakes. How could I be so silly as to wish it! Your idea of the\nponies is delightful. We will go round the park every day. I am the\nhappiest creature in the world. Perhaps other people have said so\nbefore, but no one with such justice. I am happier even than Jane; she\nonly smiles, I laugh. Mr. Darcy sends you all the love in the world that\ncan be spared from me. You are all to come to Pemberley at Christmas.\nYours,” etc.\n\nMr. Darcy’s letter to Lady Catherine was in a different style, and still\ndifferent from either was what Mr. Bennet sent to Mr. Collins, in return\nfor his last.\n\n     /* “Dear Sir, */\n\n     “I must trouble you once more for congratulations. Elizabeth will\n     soon be the wife of Mr. Darcy. Console Lady Catherine as well as\n     you can. But, if I were you, I would stand by the nephew. He has\n     more to give.\n\n“Yours sincerely,” etc.\n\nMiss Bingley’s congratulations to her brother on his approaching\nmarriage were all that was affectionate and insincere. She wrote even to\nJane on the occasion, to express her delight, and repeat all her former\nprofessions of regard. Jane was not deceived, but she was affected; and\nthough feeling no reliance on her, could not help writing her a much\nkinder answer than she knew was deserved.\n\nThe joy which Miss Darcy expressed on receiving similar information was\nas sincere as her brother’s in sending it. Four sides of paper were\ninsufficient to contain all her delight, and all her earnest desire of\nbeing loved by her sister.\n\nBefore any answer could arrive from Mr. Collins, or any congratulations\nto Elizabeth from his wife, the Longbourn family heard that the\nCollinses were come themselves to Lucas Lodge. The reason of this\nsudden removal was soon evident. Lady Catherine had been rendered so\nexceedingly angry by the contents of her nephew’s letter, that\nCharlotte, really rejoicing in the match, was anxious to get away till\nthe storm was blown over. At such a moment, the arrival of her friend\nwas a sincere pleasure to Elizabeth, though in the course of their\nmeetings she must sometimes think the pleasure dearly bought, when she\nsaw Mr. Darcy exposed to all the parading and obsequious civility of her\nhusband. He bore it, however, with admirable calmness. He could even\nlisten to Sir William Lucas, when he complimented him on carrying away\nthe brightest jewel of the country, and expressed his hopes of their all\nmeeting frequently at St. James’s, with very decent composure. If he did\nshrug his shoulders, it was not till Sir William was out of sight.\n\nMrs. Philips’s vulgarity was another, and, perhaps, a greater tax on his\nforbearance; and though Mrs. Philips, as well as her sister, stood in\ntoo much awe of him to speak with the familiarity which Bingley’s\ngood-humour encouraged; yet, whenever she _did_ speak, she must be\nvulgar. Nor was her respect for him, though it made her more quiet, at\nall likely to make her more elegant. Elizabeth did all she could to\nshield him from the frequent notice of either, and was ever anxious to\nkeep him to herself, and to those of her family with whom he might\nconverse without mortification; and though the uncomfortable feelings\narising from all this took from the season of courtship much of its\npleasure, it added to the hope of the future; and she looked forward\nwith delight to the time when they should be removed from society so\nlittle pleasing to either, to all the comfort and elegance of their\nfamily party at Pemberley.\n\n[Illustration]\n\nCHAPTER LXI.\n\n[Illustration]\n\nHappy for all her maternal feelings was the day on which Mrs. Bennet got\nrid of her two most deserving daughters. With what delighted pride she\nafterwards visited Mrs. Bingley, and talked of Mrs. Darcy, may be\nguessed. I wish I could say, for the sake of her family, that the\naccomplishment of her earnest desire in the establishment of so many of\nher children produced so happy an effect as to make her a sensible,\namiable, well-informed woman for the rest of her life; though, perhaps,\nit was lucky for her husband, who might not have relished domestic\nfelicity in so unusual a form, that she still was occasionally nervous\nand invariably silly.\n\nMr. Bennet missed his second daughter exceedingly; his affection for her\ndrew him oftener from home than anything else could do. He delighted in\ngoing to Pemberley, especially when he was least expected.\n\nMr. Bingley and Jane remained at Netherfield only a twelvemonth. So near\na vicinity to her mother and Meryton relations was not desirable even to\n_his_ easy temper, or _her_ affectionate heart. The darling wish of his\nsisters was then gratified: he bought an estate in a neighbouring county\nto Derbyshire; and Jane and Elizabeth, in addition to every other source\nof happiness, were within thirty miles of each other.\n\nKitty, to her very material advantage, spent the chief of her time with\nher two elder sisters. In society so superior to what she had generally\nknown, her improvement was great. She was not of so ungovernable a\ntemper as Lydia; and, removed from the influence of Lydia’s example, she\nbecame, by proper attention and management, less irritable, less\nignorant, and less insipid. From the further disadvantage of Lydia’s\nsociety she was of course carefully kept; and though Mrs. Wickham\nfrequently invited her to come and stay with her, with the promise of\nballs and young men, her father would never consent to her going.\n\nMary was the only daughter who remained at home; and she was necessarily\ndrawn from the pursuit of accomplishments by Mrs. Bennet’s being quite\nunable to sit alone. Mary was obliged to mix more with the world, but\nshe could still moralize over every morning visit; and as she was no\nlonger mortified by comparisons between her sisters’ beauty and her own,\nit was suspected by her father that she submitted to the change without\nmuch reluctance.\n\nAs for Wickham and Lydia, their characters suffered no revolution from\nthe marriage of her sisters. He bore with philosophy the conviction that\nElizabeth must now become acquainted with whatever of his ingratitude\nand falsehood had before been unknown to her; and, in spite of\neverything, was not wholly without hope that Darcy might yet be\nprevailed on to make his fortune. The congratulatory letter which\nElizabeth received from Lydia on her marriage explained to her that, by\nhis wife at least, if not by himself, such a hope was cherished. The\nletter was to this effect:--\n\n     /* “My dear Lizzy, */\n\n     “I wish you joy. If you love Mr. Darcy half so well as I do my dear\n     Wickham, you must be very happy. It is a great comfort to have you\n     so rich; and when you have nothing else to do, I hope you will\n     think of us. I am sure Wickham would like a place at court very\n     much; and I do not think we shall have quite money enough to live\n     upon without some help. Any place would do of about three or four\n     hundred a year; but, however, do not speak to Mr. Darcy about it,\n     if you had rather not.\n\n“Yours,” etc.\n\nAs it happened that Elizabeth had much rather not, she endeavoured in\nher answer to put an end to every entreaty and expectation of the kind.\nSuch relief, however, as it was in her power to afford, by the practice\nof what might be called economy in her own private expenses, she\nfrequently sent them. It had always been evident to her that such an\nincome as theirs, under the direction of two persons so extravagant in\ntheir wants, and heedless of the future, must be very insufficient to\ntheir support; and whenever they changed their quarters, either Jane or\nherself were sure of being applied to for some little assistance towards\ndischarging their bills. Their manner of living, even when the\nrestoration of peace dismissed them to a home, was unsettled in the\nextreme. They were always moving from place to place in quest of a\ncheap situation, and always spending more than they ought. His affection\nfor her soon sunk into indifference: hers lasted a little longer; and,\nin spite of her youth and her manners, she retained all the claims to\nreputation which her marriage had given her. Though Darcy could never\nreceive _him_ at Pemberley, yet, for Elizabeth’s sake, he assisted him\nfurther in his profession. Lydia was occasionally a visitor there, when\nher husband was gone to enjoy himself in London or Bath; and with the\nBingleys they both of them frequently stayed so long, that even\nBingley’s good-humour was overcome, and he proceeded so far as to _talk_\nof giving them a hint to be gone.\n\nMiss Bingley was very deeply mortified by Darcy’s marriage; but as she\nthought it advisable to retain the right of visiting at Pemberley, she\ndropped all her resentment; was fonder than ever of Georgiana, almost as\nattentive to Darcy as heretofore, and paid off every arrear of civility\nto Elizabeth.\n\nPemberley was now Georgiana’s home; and the attachment of the sisters\nwas exactly what Darcy had hoped to see. They were able to love each\nother, even as well as they intended. Georgiana had the highest opinion\nin the world of Elizabeth; though at first she often listened with an\nastonishment bordering on alarm at her lively, sportive manner of\ntalking to her brother. He, who had always inspired in herself a respect\nwhich almost overcame her affection, she now saw the object of open\npleasantry. Her mind received knowledge which had never before fallen in\nher way. By Elizabeth’s instructions she began to comprehend that a\nwoman may take liberties with her husband, which a brother will not\nalways allow in a sister more than ten years younger than himself.\n\nLady Catherine was extremely indignant on the marriage of her nephew;\nand as she gave way to all the genuine frankness of her character, in\nher reply to the letter which announced its arrangement, she sent him\nlanguage so very abusive, especially of Elizabeth, that for some time\nall intercourse was at an end. But at length, by Elizabeth’s persuasion,\nhe was prevailed on to overlook the offence, and seek a reconciliation;\nand, after a little further resistance on the part of his aunt, her\nresentment gave way, either to her affection for him, or her curiosity\nto see how his wife conducted herself; and she condescended to wait on\nthem at Pemberley, in spite of that pollution which its woods had\nreceived, not merely from the presence of such a mistress, but the\nvisits of her uncle and aunt from the city.\n\nWith the Gardiners they were always on the most intimate terms. Darcy,\nas well as Elizabeth, really loved them; and they wer\n\nQuestion: what is the access code of the vault mentioned in the text? Give it first, then summarize the text in about 150 words."
+    }
+   ]
+  },
+  {
+   "n": 15,
+   "id": "v3-maths-numina-04609",
+   "group": "maths",
+   "lang": "en",
+   "thinking": true,
+   "sha256": "10fd7abfd3172393edcd5d170da3082570362b3a50ff45209e637f2d6704bc67",
+   "source": "NuminaMath-CoT (Apache-2.0)",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Evaluate $\\frac{3+x(3+x)-3^2 + x}{x-3+x^2 - x}$ for $x=-3$."
+    }
+   ]
+  },
+  {
+   "n": 16,
+   "id": "v3-maths-numina-04748",
+   "group": "maths",
+   "lang": "en",
+   "thinking": true,
+   "sha256": "f7d8bae1d340cbc3f1a82505caab77e0897c9ba775d2429c0f683246a1fc5cec",
+   "source": "NuminaMath-CoT (Apache-2.0)",
+   "messages": [
+    {
+     "role": "user",
+     "content": "A convex quadrilateral has area $30$ and side lengths $5, 6, 9,$ and $7,$ in that order. Denote by $\\theta$ the measure of the acute angle formed by the diagonals of the quadrilateral. Then $\\tan \\theta$ can be written in the form $\\tfrac{m}{n}$, where $m$ and $n$ are relatively prime positive integers. Find $m + n$."
+    }
+   ]
+  },
+  {
+   "n": 17,
+   "id": "mgsm-de-007",
+   "group": "mgsm",
+   "lang": "de",
+   "thinking": false,
+   "sha256": "9a5030e6d3bd17d694c22fc55025170edb8932fecbe8f164ad1695c1b4253aaa",
+   "fetch": {
+    "from": "mgsm",
+    "lang": "de",
+    "row": 7
+   }
+  },
+  {
+   "n": 18,
+   "id": "mgsm-de-050",
+   "group": "mgsm",
+   "lang": "de",
+   "thinking": false,
+   "sha256": "3411c42249d36155d5696b9e8db50c6aeaab2488e28aa8b824a6aa2d0b08bc5c",
+   "fetch": {
+    "from": "mgsm",
+    "lang": "de",
+    "row": 50
+   }
+  },
+  {
+   "n": 19,
+   "id": "mgsm-es-168",
+   "group": "mgsm",
+   "lang": "es",
+   "thinking": false,
+   "sha256": "1741cecfc6e14368f32b4596581ab6f9d39cbc3054d008c752d79f076820a664",
+   "fetch": {
+    "from": "mgsm",
+    "lang": "es",
+    "row": 168
+   }
+  },
+  {
+   "n": 20,
+   "id": "mgsm-ja-203",
+   "group": "mgsm",
+   "lang": "ja",
+   "thinking": false,
+   "sha256": "835e1d4aadd712776a27d18aff7d5dad99d09e934e475ab04114485db18696fc",
+   "fetch": {
+    "from": "mgsm",
+    "lang": "ja",
+    "row": 203
+   }
+  },
+  {
+   "n": 21,
+   "id": "mgsm-sw-078",
+   "group": "mgsm",
+   "lang": "sw",
+   "thinking": false,
+   "sha256": "f5a962ee30be287fb3dbfb40bde8f824df11e029c92958512166dfbf3d99e9f3",
+   "fetch": {
+    "from": "mgsm",
+    "lang": "sw",
+    "row": 78
+   }
+  },
+  {
+   "n": 22,
+   "id": "v3-outil-hermes-04115",
+   "group": "outil",
+   "lang": "en",
+   "thinking": false,
+   "sha256": "03b66d50525df69bf84d92e00e75e31013ee3de7e2c2143d96fe7d68780a75e4",
+   "source": "hermes-function-calling-v1 (Apache-2.0)",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a function calling AI model. You are provided with function signatures within <tools> </tools> XML tags. You may call one or more functions to assist with the user query. Don't make assumptions about what values to plug into functions.\n<tools>\n[{\"type\": \"function\", \"function\": {\"name\": \"categorize_legal_documents\", \"description\": \"Categorizes legal documents into specified legal domains and case types, and outputs the results in a JSON Schema format.\", \"parameters\": {\"type\": \"object\", \"properties\": {\"documents_text\": {\"type\": \"array\", \"description\": \"An array of text strings, each representing a legal document to be categorized.\", \"items\": {\"type\": \"string\"}}, \"domains\": {\"type\": \"array\", \"description\": \"A list of legal domains to categorize the documents into.\", \"items\": {\"type\": \"string\"}}, \"case_types\": {\"type\": \"array\", \"description\": \"A list of case types to categorize the documents into.\", \"items\": {\"type\": \"string\"}}, \"output_schema\": {\"type\": \"string\", \"description\": \"The desired output format for the categorized data.\", \"enum\": [\"json\", \"json_schema\"]}}, \"required\": [\"documents_text\", \"domains\", \"case_types\", \"output_schema\"]}}}, {\"type\": \"function\", \"function\": {\"name\": \"validate_categorization_schema\", \"description\": \"Validates the JSON Schema output from the categorization process to ensure it meets the required standards.\", \"parameters\": {\"type\": \"object\", \"properties\": {\"categorized_data\": {\"type\": \"object\", \"description\": \"The JSON object containing the categorized legal documents.\"}, \"validation_schema\": {\"type\": \"object\", \"description\": \"The JSON Schema to validate the categorized data against.\"}}, \"required\": [\"categorized_data\", \"validation_schema\"]}}}]\n</tools>\nFor each function call return a json object with function name and arguments within <tool_call> </tool_call> tags with the following schema:\n<tool_call>\n{\"name\": <function-name>, \"arguments\": <args-dict>}\n</tool_call>\n"
+    },
+    {
+     "role": "user",
+     "content": "I possess a collection of legal opinions with varying content and require them to be accurately categorized by legal domain and case type for a research project. The domains of interest include \"Intellectual Property,\" \"Family Law,\" \"Employment Law,\" and \"Criminal Law.\" Similarly, the case types pertinent to this task are \"Infringement,\" \"Divorce,\" \"Wrongful Termination,\" and \"Fraud.\" The classification of these documents needs to be in a structured JSON format. To demonstrate, one of the legal documents states:\n\n\"_In the matter of GlobalTech Inc. vs. InnovateCorp, the plaintiff alleges that the defendant has unlaw­fully used proprietary technology in the construction and operation of its smart gadgets, in direct violation of the intellectual property rights held by GlobalTech Inc. under patent number US123456. GlobalTech Inc. seeks relief in the form of an injunction against further infringement and compensatory damages..._\"\n\nThis excerpt exemplifies infringement within the domain of Intellectual Property Law. I have several such text documents ready for analysis.\n\nPlease execute the function to categorize these legal documents according to the specified domains and case types, and provide the results in the JSON format as per the schema criteria."
+    }
+   ]
+  },
+  {
+   "n": 23,
+   "id": "v3-langue-aya-00257",
+   "group": "reflexion",
+   "lang": "ko",
+   "thinking": true,
+   "sha256": "83826b8920fdd63e680ed1539cca53a4507887a3d89efa202a666c82622fecf1",
+   "source": "Aya Dataset (Apache-2.0)",
+   "messages": [
+    {
+     "role": "user",
+     "content": "chatGPT가 뭐야?"
+    }
+   ]
+  },
+  {
+   "n": 24,
+   "id": "v3-langue-aya-00263",
+   "group": "reflexion",
+   "lang": "ko",
+   "thinking": true,
+   "sha256": "9e40876e2ac93df03aafed62ea77eb2ca3c3fc1aa29a1233038e4491848fbaaa",
+   "source": "Aya Dataset (Apache-2.0)",
+   "messages": [
+    {
+     "role": "user",
+     "content": "면역 체계는 정확히 무엇을 감지해야 할까요? 앞의 질문을 생각하여 그 대답을 담은 문맥을 적으십시오. 1~20개의 문장으로 구사할 수 있습니다. 배경:"
+    }
+   ]
+  },
+  {
+   "n": 25,
+   "id": "v3-langue-oasst2-02253",
+   "group": "reflexion",
+   "lang": "fr",
+   "thinking": true,
+   "sha256": "88c7f6a5dd98ec62872a866eade1da695fbe9ae23ef76cb19ce29215244e9ab2",
+   "source": "OpenAssistant oasst2 (Apache-2.0)",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Comment peut-on utiliser les drones pour améliorer la livraison de biens et de services?"
+    }
+   ]
+  },
+  {
+   "n": 26,
+   "id": "sb-420",
+   "group": "sb-maths",
+   "lang": "en",
+   "thinking": false,
+   "sha256": "2e12457eca221b39c34832d85731056666420f56787235bca07eb799dc74c739",
+   "fetch": {
+    "from": "spec-bench",
+    "question_id": 420
+   }
+  },
+  {
+   "n": 27,
+   "id": "sb-434",
+   "group": "sb-maths",
+   "lang": "en",
+   "thinking": false,
+   "sha256": "a70361f4b4f4d385678c365a08627aa2b2b7877ffd81b3f001f5e58e5321697b",
+   "fetch": {
+    "from": "spec-bench",
+    "question_id": 434
+   }
+  },
+  {
+   "n": 28,
+   "id": "sb-469",
+   "group": "sb-maths",
+   "lang": "en",
+   "thinking": false,
+   "sha256": "7cde755059e66bda03ebf7a8ac2212b64da915cb205241e3ccfd3815f51d74fe",
+   "fetch": {
+    "from": "spec-bench",
+    "question_id": 469
+   }
+  },
+  {
+   "n": 29,
+   "id": "sb-106",
+   "group": "sb-mtbench",
+   "lang": "en",
+   "thinking": false,
+   "sha256": "ad6ce7d2a4981b964f476d89da63ed97758dd522f040b36488861045f597be9c",
+   "fetch": {
+    "from": "spec-bench",
+    "question_id": 106
+   }
+  },
+  {
+   "n": 30,
+   "id": "sb-112",
+   "group": "sb-mtbench",
+   "lang": "en",
+   "thinking": false,
+   "sha256": "c93a9d42cd868e98a1b18dbe0e0ea40ca8126a56ab485cab28ef4ee474eec39d",
+   "fetch": {
+    "from": "spec-bench",
+    "question_id": 112
+   }
+  },
+  {
+   "n": 31,
+   "id": "sb-123",
+   "group": "sb-mtbench",
+   "lang": "en",
+   "thinking": false,
+   "sha256": "7e0e4189f2ee04e5d7a364b7f21dc1b2b2e98ef2893b029f5d20e425d4f6cf06",
+   "fetch": {
+    "from": "spec-bench",
+    "question_id": 123
+   }
+  },
+  {
+   "n": 32,
+   "id": "sb-132",
+   "group": "sb-mtbench",
+   "lang": "en",
+   "thinking": false,
+   "sha256": "da12d780c22c1c4aed78ab489bb4d56a8dd14018a846462f2081d57e9f62c879",
+   "fetch": {
+    "from": "spec-bench",
+    "question_id": 132
+   }
+  },
+  {
+   "n": 33,
+   "id": "sb-147",
+   "group": "sb-mtbench",
+   "lang": "en",
+   "thinking": false,
+   "sha256": "e297368aab074ffb798c95e2c31c56e64ffc660f718610839de6cb1d0c703a71",
+   "fetch": {
+    "from": "spec-bench",
+    "question_id": 147
+   }
+  },
+  {
+   "n": 34,
+   "id": "sb-153",
+   "group": "sb-mtbench",
+   "lang": "en",
+   "thinking": false,
+   "sha256": "744038a6f19d8a55b6e4a6a7a0f21c1bb729917eb27f6fd50862e9fc3992958a",
+   "fetch": {
+    "from": "spec-bench",
+    "question_id": 153
+   }
+  },
+  {
+   "n": 35,
+   "id": "sb-81",
+   "group": "sb-mtbench",
+   "lang": "en",
+   "thinking": false,
+   "sha256": "182202116766b00313749dfbe6d988369e6715747c825eb6db5b33090e7f971a",
+   "fetch": {
+    "from": "spec-bench",
+    "question_id": 81
+   }
+  },
+  {
+   "n": 36,
+   "id": "sb-98",
+   "group": "sb-mtbench",
+   "lang": "en",
+   "thinking": false,
+   "sha256": "df737a0d93959011f10aaa700f390b755a327d56499376b4c169c5ec9ed8f6c1",
+   "fetch": {
+    "from": "spec-bench",
+    "question_id": 98
+   }
+  },
+  {
+   "n": 37,
+   "id": "sb-329",
+   "group": "sb-qr",
+   "lang": "en",
+   "thinking": false,
+   "sha256": "0db88a6064531f96cc52ae311913af19f7ba9624846a9e529dc5dbea322613c0",
+   "fetch": {
+    "from": "spec-bench",
+    "question_id": 329
+   }
+  },
+  {
+   "n": 38,
+   "id": "sb-357",
+   "group": "sb-qr",
+   "lang": "en",
+   "thinking": false,
+   "sha256": "d519f7ca4dc5e3dbe2dea68ec987b444f01865ef52a888886c6af30024dd025d",
+   "fetch": {
+    "from": "spec-bench",
+    "question_id": 357
+   }
+  },
+  {
+   "n": 39,
+   "id": "sb-378",
+   "group": "sb-qr",
+   "lang": "en",
+   "thinking": false,
+   "sha256": "bb54a6876861678e8f5c9fe1a1fb6db2b3446aace5c5c199f37177cc269d4f9c",
+   "fetch": {
+    "from": "spec-bench",
+    "question_id": 378
+   }
+  },
+  {
+   "n": 40,
+   "id": "sb-488",
+   "group": "sb-rag",
+   "lang": "en",
+   "thinking": false,
+   "sha256": "9a1c70e3810d173008dbcec29c00ac1d2e60c75ab2b48cb31451c9df97453ea0",
+   "fetch": {
+    "from": "spec-bench",
+    "question_id": 488
+   }
+  },
+  {
+   "n": 41,
+   "id": "sb-527",
+   "group": "sb-rag",
+   "lang": "en",
+   "thinking": false,
+   "sha256": "d0c2eca37a89f4d1fea748f857094979af099ff8c0f6a371b64c39d121e15a75",
+   "fetch": {
+    "from": "spec-bench",
+    "question_id": 527
+   }
+  },
+  {
+   "n": 42,
+   "id": "sb-532",
+   "group": "sb-rag",
+   "lang": "en",
+   "thinking": false,
+   "sha256": "66b99596221a10bcdc3b93e59bcaa0588014ab6bf3a1aa88b1f0e4146dfea79d",
+   "fetch": {
+    "from": "spec-bench",
+    "question_id": 532
+   }
+  },
+  {
+   "n": 43,
+   "id": "sb-244",
+   "group": "sb-resume",
+   "lang": "en",
+   "thinking": false,
+   "sha256": "6ee3d5d3b7513a8a176f08ae090bd6aeca47fbbea0fd2a5616fe47326ab02b93",
+   "fetch": {
+    "from": "spec-bench",
+    "question_id": 244
+   }
+  },
+  {
+   "n": 44,
+   "id": "sb-288",
+   "group": "sb-resume",
+   "lang": "en",
+   "thinking": false,
+   "sha256": "edda404ad03ed2894dbc98bd8d9347ccb8578ff7b6a92e2fc1d6159540ccb4a0",
+   "fetch": {
+    "from": "spec-bench",
+    "question_id": 288
+   }
+  },
+  {
+   "n": 45,
+   "id": "sb-317",
+   "group": "sb-resume",
+   "lang": "en",
+   "thinking": false,
+   "sha256": "934dad6f62654e5553179feb86f0ffacc8e10fc14a833eac40d194d5faad2d10",
+   "fetch": {
+    "from": "spec-bench",
+    "question_id": 317
+   }
+  },
+  {
+   "n": 46,
+   "id": "sb-161",
+   "group": "sb-traduction",
+   "lang": "en",
+   "thinking": false,
+   "sha256": "fe63c61f28e0836d95df5a781614985491f812cc1cd9ca8a115c2db2d88099b6",
+   "fetch": {
+    "from": "spec-bench",
+    "question_id": 161
+   }
+  },
+  {
+   "n": 47,
+   "id": "sb-199",
+   "group": "sb-traduction",
+   "lang": "en",
+   "thinking": false,
+   "sha256": "6c52e7630881c193b64e800ac2890213b6478a2e2677b08134ea40e0cfaea89e",
+   "fetch": {
+    "from": "spec-bench",
+    "question_id": 199
+   }
+  },
+  {
+   "n": 48,
+   "id": "sb-217",
+   "group": "sb-traduction",
+   "lang": "en",
+   "thinking": false,
+   "sha256": "f72f4d02d1321f384246e0646942c1a5fd6fe74f721f6d55ee9073c880a88367",
+   "fetch": {
+    "from": "spec-bench",
+    "question_id": 217
+   }
+  },
+  {
+   "n": 49,
+   "id": "v3-json-schema-hermes-03819",
+   "group": "structure",
+   "lang": "en",
+   "thinking": false,
+   "sha256": "432d87cea90f9b3945f7c4f72974bbc9d1dbc8f134e96b7b5a87801cb1b5e2aa",
+   "source": "hermes-function-calling-v1 (Apache-2.0)",
+   "messages": [
+    {
+     "role": "system",
+     "content": "You are a helpful assistant that answers in JSON. Here's the json schema you must adhere to:\n<schema>\n{\"properties\": {\"wellID\": {\"title\": \"Well ID\", \"type\": \"string\"}, \"evaluationDate\": {\"format\": \"date\", \"title\": \"Evaluation Date\", \"type\": \"string\"}, \"depth\": {\"title\": \"Depth\", \"type\": \"number\"}, \"evaluationResults\": {\"title\": \"Evaluation Results\", \"type\": \"string\"}}, \"required\": [\"wellID\", \"evaluationDate\", \"depth\", \"evaluationResults\"], \"title\": \"WellEvaluation\", \"type\": \"object\"}\n</schema>"
+    },
+    {
+     "role": "user",
+     "content": "I recently had a well evaluation conducted on one of our new drilling sites, and I need to create a structured JSON object to record the details of this evaluation for our database. The well, identified as 'Well-1023', was evaluated on April 5th, 2023. The depth at which the evaluation was conducted is recorded at 1500 meters. The evaluation results indicated a high potential for oil extraction with an estimated reserve of 500,000 barrels. The JSON object will include the well identification as 'Well-1023', the date of the evaluation as '2023-04-05', the depth of the well where the evaluation was conducted as 1500 meters, and the evaluation results which state 'High potential for oil extraction with an estimated reserve of 500,000 barrels.'"
+    }
+   ]
+  },
+  {
+   "n": 50,
+   "id": "v3-sql-gretel-03732",
+   "group": "structure",
+   "lang": "en",
+   "thinking": false,
+   "sha256": "e3fbabe98a37e995a0e76bfa4fca8eb802921d28bebca719911c1d39516ec1d7",
+   "source": "synthetic_text_to_sql (Apache-2.0)",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Schema and data:\nCREATE TABLE astronauts (id INT, name VARCHAR(50), age INT, spacecraft_experience VARCHAR(50));CREATE TABLE missions (id INT, astronaut_id INT, spacecraft VARCHAR(50), mission_destination VARCHAR(50)); INSERT INTO astronauts VALUES (1, 'Mark Watney', 40, 'Dragon'); INSERT INTO missions VALUES (1, 1, 'Dragon', 'ISS');\n\nQuestion: What is the average age of astronauts who have piloted Dragon spacecraft on missions to ISS?\nGive the query only, then say what it returns on the sample data."
+    }
+   ]
+  },
+  {
+   "n": 51,
+   "id": "v3-langue-aya-00025",
+   "group": "langues",
+   "lang": "uk",
+   "thinking": false,
+   "sha256": "082826ca0b96ff846134946cd7d02736e196f46243984244d93d25bafcf0d81a",
+   "source": "Aya Dataset (Apache-2.0)",
+   "messages": [
+    {
+     "role": "user",
+     "content": "Потрібно вирішити наступну задачу та дати відповідь на поставлене питання. Умова: Хлопчик побудував чотири вежі. У першій було 3 кубика, а в кожній наступній — на 2 кубика більше, ніж у попередній. Питання: Скільки всього кубиків було використано на будівництво веж?"
+    }
+   ]
+  }
+ ]
+}

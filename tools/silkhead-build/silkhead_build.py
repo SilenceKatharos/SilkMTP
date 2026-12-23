@@ -18,10 +18,12 @@ Examples:
   silkhead_build.py model.gguf --self-states 30000 --llama-bin /path/to/llama.cpp/bin --out build/
   silkhead_build.py head.gguf --states states.npy --write-gguf head-silk.gguf --out build/
 """
-import argparse, json, os, sys, time
+import argparse, json, os, sys, time, warnings
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import numpy as np
 import torch
+
+warnings.filterwarnings("ignore", message="The given NumPy array is not writable")  # read-only memmaps are only read
 
 PACKET = 1024
 

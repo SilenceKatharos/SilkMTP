@@ -48,10 +48,10 @@ Give recordings from **other answers** than those used to build:
 
 ```
 python silkhead_states.py gen MODEL.gguf PROMPTS.txt texts.jsonl --llama-bin /path/to/llama.cpp/bin
-python silkhead_states.py embed MODEL.gguf texts.jsonl eval.f16 --llama-bin /path/to/llama.cpp/bin
+python silkhead_states.py embed MODEL.gguf texts.jsonl eval.npy --llama-bin /path/to/llama.cpp/bin
 ```
 
-The second command writes `eval.meta.npz`, and `eval.f16`, which holds raw float16 numbers: save them as `.npy`, N rows × the model's dimension, before giving them to `--eval-states`.
+The second command writes `eval.npy` (N rows × the model's dimension, float16), which goes to `--eval-states`, and `eval.meta.npz` next to it, which goes to `--eval-meta`.
 
 ### All the options
 

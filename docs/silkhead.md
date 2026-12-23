@@ -62,7 +62,7 @@ These two speeds were measured with the previous version of the sort. The final 
 
 ### On another model: Mistral 5 Nano
 
-SilkHead was designed on Qwen4. We then built it for Mistral's own assistant, without training it, and changed nothing else. One request at a time, 64 prompts:
+SilkHead was designed on Qwen4. We then built it for Mistral's own assistant, without training it, and changed nothing else. One request at a time, 64 prompts, in a session of its own (other prompts than on the [Mistral page](../models/mistral5.md), so these speeds do not compare with those there):
 
 | | official MTP, best setting | with SilkHead alone |
 |---|---|---|
@@ -70,7 +70,7 @@ SilkHead was designed on Qwen4. We then built it for Mistral's own assistant, wi
 | one round of guesses and its check | 48.4 ms | 41.6 ms |
 | read per guess in the vocabulary table | 856 MB | about 35 MB |
 
-The guesses were the same, and as many were accepted: this is pure time saved. The gain is larger than on Qwen4 because this table is much heavier. With the other parts of SilkMTP, the gain reaches [+20.4%](../models/mistral5.md).
+The guesses were the same, and as many were accepted: this is pure time saved. The gain is larger than on Qwen4 because this table is much heavier. With the other parts of SilkMTP, on the prompts and in the session of the [Mistral page](../models/mistral5.md), the gain against the best official MTP reaches +22.9%.
 
 **Limits.** On Qwen4, with four requests at once, a single run showed no measurable effect. Hindi and Korean, which the sort never saw while it was built, lose about 2 points.
 
@@ -143,7 +143,7 @@ What we learned:
 
 1. **Check first that it is worth it.** If the large table is a small part of what the assistant reads, there is little to gain.
 2. **Variety matters more than quantity.** Beyond about 10,000 recorded positions, a few dozen answers, more text brings nothing clear. Code, JSON, mathematics and several languages do.
-3. **Never use the large table alone.** Without recorded text, the sort drops 13 to 17% of first choices.
+3. **Never use the large table alone.** Without recorded text, the sort drops 13 to 16% of first choices.
 4. **Use text written by the model itself**, and read the loss by language, never as a single average.
 
 The engine still has to know how to use the small table. Our version of llama.cpp does so for Qwen4 and Mistral 5 Nano. Details: [silkhead-build](../tools/silkhead-build/README.md).

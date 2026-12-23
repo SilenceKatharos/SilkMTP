@@ -6,45 +6,41 @@
 
 **State: supported and measured, with Mistral's own assistant. Our better trained assistant is still to come.**
 
-Another maker, another model, and the method still works: **SilkMTP writes 20% faster than the best setting of the official MTP.**
+Another maker, another model, and the method still works: **SilkMTP writes 59% faster than without MTP, and 23% faster than the best setting of the official MTP.**
 
 ## Results
 
-64 prompts, one request at a time, AMD Strix Halo. The reference is the official llama.cpp with Mistral's own assistant, guessing 2 words each time, its best setting on this machine.
+64 prompts never seen before, one request at a time, one session, AMD Strix Halo, the published version with `--silk`. The assistant is Mistral's own, not retrained. The reference is the official llama.cpp (`de66854b3`) with that assistant, guessing 2 words each time, its best setting on this machine.
 
 <p>
-<picture><source media="(prefers-color-scheme: dark)" srcset="../assets/results-mistral5-en-dark.svg"><img src="../assets/results-mistral5-en-light.svg" alt="Bar chart, tokens per second. Mistral 5 Nano: 43.1 with its MTP, 51.7 with SilkMTP; 20% faster than with its MTP." width="520"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="../assets/results-mistral5-en-dark.svg"><img src="../assets/results-mistral5-en-light.svg" alt="Bar chart, tokens per second. Mistral 5 Nano: 33.6 without MTP, 42.8 with its MTP, 52.5 with SilkMTP; 59% faster than without MTP, 23% faster than with its MTP." width="520"></picture>
 </p>
 
-| | tokens/s | against the best official MTP | ms per round |
+| | tokens/s | against no MTP | against the best official MTP |
 |---|---|---|---|
-| official MTP, 2 words guessed | 43.1 | reference | 48.4 |
-| **+ [SilkHead](../docs/silkhead.md) alone** | 50.0 | **+16.0% [+15.7; +16.2]** | 41.6 |
-| **SilkMTP, with Mistral's own assistant** | **51.7** | **+20.4% [+17.8; +23.1]** | 45.5 |
+| without MTP | 33.6 | reference | |
+| official MTP, 2 words guessed | 42.8 | +29.0% [+25.5; +32.6] | reference |
+| **SilkMTP, with Mistral's own assistant** | **52.5** | **+58.5% [+53.2; +63.8]** | **+22.9% [+20.4; +25.3]** |
 
-**SilkHead alone is pure time saved.** The assistant makes the same guesses, and as many are accepted. At temperature 0, the 21 texts we could compare were identical, 21 out of 21. The return to the full vocabulary was needed only once in 13,449 guesses.
+52.5 is the average of two measurements of SilkMTP, 52.9 and 52.2. With the settings switched off, 7 texts out of 8 were identical to the official ones; on the 8th, the official llama.cpp itself gives two different texts depending on the pass.
 
-A *round* is one series of guesses and its check. The full version has longer rounds than SilkHead alone because it guesses further when it is worth it.
+**[SilkHead](../docs/silkhead.md) alone is pure time saved.** The assistant makes the same guesses, and as many are accepted. At temperature 0, the 21 texts we could compare were identical, 21 out of 21. The return to the full vocabulary was needed only once in 13,449 guesses. Its own gain was measured in another session, on other prompts: it is given on the [SilkHead page](../docs/silkhead.md).
 
 ### Four requests at once
 
-Total speed, two runs each, no error margin:
+Total speed, the published version, two runs each, no error margin:
 
 <p>
-<picture><source media="(prefers-color-scheme: dark)" srcset="../assets/four-mistral5-en-dark.svg"><img src="../assets/four-mistral5-en-light.svg" alt="Bar chart, four requests at once, total tokens per second, two runs each. Without MTP: 58.6 and 55.5. Official MTP: 52.4 and 51.9. SilkMTP: 61.3 and 58.1." width="520"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="../assets/four-mistral5-en-dark.svg"><img src="../assets/four-mistral5-en-light.svg" alt="Bar chart, four requests at once, total tokens per second, two runs each. Without MTP: 63.6 and 63.1. Official MTP: 59.6 and 56.3. SilkMTP: 69.5 and 67.1." width="520"></picture>
 </p>
 
 | | total tokens/s |
 |---|---|
-| without MTP | 58.6 and 55.5 |
-| official MTP, 2 words guessed | 52.4 and 51.9 |
-| **SilkMTP** | **61.3 and 58.1** |
+| without MTP | 63.6 and 63.1 |
+| official MTP, 2 words guessed | 59.6 and 56.3 |
+| **SilkMTP** | **69.5 and 67.1** |
 
-With four requests, the official MTP slows the model down. SilkMTP is about 5% faster than no MTP at all.
-
-### Against no MTP, one request
-
-We do not give a percentage yet: the two speeds were not measured on the same prompts.
+With four requests, the official MTP slows the model down. SilkMTP is faster than no MTP at all, in both runs.
 
 ## How we found the best official setting
 
@@ -74,7 +70,7 @@ We built it with the [public tool](../tools/silkhead-build/README.md), from text
 
 ## Settings
 
-The same `--silk` switch as for [Qwen4](../docs/install.md); the [install page](../docs/install.md#mistral-5-nano) has the downloads and the sums. Its assistant's file will carry SilkHead, **its own stopping table** and its own cost for one more guessed word, so there will be nothing else to download:
+The same `--silk` switch as for [Qwen4](../docs/install.md); the [install page](../docs/install.md#mistral-5-nano) has the downloads and the sums. Its assistant's file carries SilkHead, **its own stopping table** and its own cost for one more guessed word, so there is nothing else to download:
 
 ```sh
 llama.cpp/build/bin/llama-server \
@@ -83,16 +79,16 @@ llama.cpp/build/bin/llama-server \
   --silk -ngl 999 -ngld 999 --port 8080
 ```
 
-That file is not released yet. These speeds were measured without the last [engine](../docs/engine.md) improvements: `LLAMA_COARSE_LIST`, `LLAMA_MTP_CROP` and `GGML_VK_FIRST_SUBMIT_NODES`.
+The assistant's file is on [Hugging Face](https://huggingface.co/SilenceKatharos/Mistral-5-Nano-Preview-SilkMTP-GGUF); the stopping table and its cost are inside.
 
 ## Limits
 
-- The speeds come from our working version, on one machine, with answers of 160 tokens at most.
-- We checked speed, not the quality of the answers. The check itself stays exact, as explained [here](../docs/sampled-drafts.md).
+- The speeds come from the published version, on one machine, in one session, with answers of 160 tokens at most.
+- We checked speed, and that the text is the same with our settings switched off (7 texts out of 8), not the quality of the answers. The check itself stays exact, as explained [here](../docs/sampled-drafts.md).
 
 ## Still to come
 
-Train the assistant to imitate the large model, as we did for [Qwen4](../docs/retrained-head.md), then measure again.
+We retrained Mistral's assistant to imitate the large model, as we did for [Qwen4](../docs/retrained-head.md). It guesses better on recorded text (accepted length +6%), but in the engine the gain is +3.1% [+1.2; +5.1], while the same head measured twice differs from itself by 1.4%. That is under the limit we had set in advance, so this head is **not kept**.
 
 ## Licence
 

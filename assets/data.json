@@ -4,19 +4,19 @@
     {
       "id": "qwen4",
       "name": "Qwen4-35B-A3B",
-      "tokens_per_second": { "without_mtp": 54.3, "with_mtp": 74.4, "silkmtp": 98.7 },
-      "tokens_per_round": { "with_mtp": 2.64, "silkmtp": 2.83 },
-      "gain_percent": { "against_without_mtp": 81.8, "against_with_mtp": 32.7 },
+      "tokens_per_second": { "without_mtp": 58.3, "with_mtp": 78.0, "silkmtp": 109.4 },
+      "tokens_per_round": { "with_mtp": 2.67, "silkmtp": 2.94 },
+      "gain_percent": { "against_without_mtp": 87.7, "against_with_mtp": 40.3 },
       "mb_read_per_guess": { "full": 286, "silkhead": 34.5 },
       "four_requests": { "none": [91.1, 94.3], "before": [80.1, 79.9], "silkmtp": [103.1, 104.6] }
     },
     {
       "id": "mistral5",
       "name": "Mistral 5 Nano",
-      "tokens_per_second": { "without_mtp": null, "with_mtp": 43.1, "silkmtp": 51.7 },
-      "gain_percent": { "against_without_mtp": null, "against_with_mtp": 20.4 },
+      "tokens_per_second": { "without_mtp": 33.6, "with_mtp": 42.8, "silkmtp": 52.5 },
+      "gain_percent": { "against_without_mtp": 58.5, "against_with_mtp": 22.9 },
       "mb_read_per_guess": { "full": 856, "silkhead": 35, "about": true },
-      "four_requests": { "none": [58.6, 55.5], "with_mtp": [52.4, 51.9], "silkmtp": [61.3, 58.1] }
+      "four_requests": { "none": [63.6, 63.1], "with_mtp": [59.6, 56.3], "silkmtp": [69.5, 67.1] }
     }
   ],
   "silkhead": { "vocabulary": 248320, "kept": 1944, "words_per_dot": 400, "quick_sort_mb": 32, "close_look_mb": 2 },
@@ -29,10 +29,10 @@
     "trips": { "lengths": [2, 3, 3, 1], "common_example": 2, "before": 3.06, "after": 1.08 },
     "tolerance": { "chances_percent": [45, 30, 2], "one_part_in": 3 },
     "by_text": {
-      "english": { "without_mtp": 54, "silkmtp": 105 },
-      "code": { "without_mtp": 54, "silkmtp": 118 },
-      "other_languages": { "without_mtp": 54, "silkmtp": 89 },
-      "reasoning": { "without_mtp": 54, "silkmtp": 98 }
+      "english": { "without_mtp": 58, "silkmtp": 112 },
+      "code": { "without_mtp": 58, "silkmtp": 129 },
+      "other_languages": { "without_mtp": 59, "silkmtp": 104 },
+      "reasoning": { "without_mtp": 58, "silkmtp": 111 }
     },
     "install": { "large_model_gb": 32, "assistant_gb": 1.36 },
     "builder": { "times_fewer_bytes": 8 }

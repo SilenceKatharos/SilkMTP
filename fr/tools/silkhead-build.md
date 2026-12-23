@@ -48,10 +48,10 @@ Donner des relevés venant d'**autres réponses** que celles qui ont servi à co
 
 ```
 python silkhead_states.py gen MODELE.gguf QUESTIONS.txt textes.jsonl --llama-bin /chemin/vers/llama.cpp/bin
-python silkhead_states.py embed MODELE.gguf textes.jsonl eval.f16 --llama-bin /chemin/vers/llama.cpp/bin
+python silkhead_states.py embed MODELE.gguf textes.jsonl eval.npy --llama-bin /chemin/vers/llama.cpp/bin
 ```
 
-La seconde commande écrit `eval.meta.npz`, et `eval.f16`, qui contient des nombres float16 bruts : les enregistrer en `.npy`, N lignes × la dimension du modèle, avant de les donner à `--eval-states`.
+La seconde commande écrit `eval.npy` (N lignes × la dimension du modèle, float16), à donner à `--eval-states`, et `eval.meta.npz` à côté, à donner à `--eval-meta`.
 
 ### Toutes les options
 

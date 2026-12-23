@@ -2,25 +2,25 @@
 
 <p><a href="#quick-start">Quick start</a> · <a href="docs/benchmarks.md">Benchmarks</a> · <a href="fr/README.md">Version française</a></p>
 
-## Results: up to 82% faster, on the same model
+## Results: up to 88% faster, on the same model
 
-**82% faster than without MTP** on Qwen4. Against the official MTP, **33% faster** on Qwen4 and **20% faster** on Mistral 5 Nano. MTP is the small assistant that comes with a model and guesses its next words. SilkMTP makes that assistant much better.
+**88% faster than without MTP** on Qwen4, and **59%** on Mistral 5 Nano. Against the official MTP, **40% faster** on Qwen4 and **23% faster** on Mistral 5 Nano. MTP is the small assistant that comes with a model and guesses its next words. SilkMTP makes that assistant much better.
 
 <p>
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/demo-en-dark.svg"><img src="assets/demo-en-light.svg" alt="Animated illustration, slowed down 17 times, not a recording. Qwen4-35B-A3B writes the same short text three times, at the average speeds we measured: 54.3 tokens per second without MTP, 74.4 with its MTP, 98.7 with SilkMTP. SilkMTP finishes first: 82% faster than without MTP, 33% faster than with its MTP." width="520"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/demo-en-dark.svg"><img src="assets/demo-en-light.svg" alt="Animated illustration, slowed down 19 times, not a recording. Qwen4-35B-A3B writes the same short text three times, at the average speeds we measured: 58.3 tokens per second without MTP, 78.0 with its MTP, 109.4 with SilkMTP. SilkMTP finishes first: 88% faster than without MTP, 40% faster than with its MTP." width="520"></picture>
 </p>
 
 The same measurements, with every model tested so far:
 
 <p>
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/results-en-dark.svg"><img src="assets/results-en-light.svg" alt="Bar chart, tokens per second. Qwen4-35B-A3B: 54.3 without MTP, 74.4 with its MTP, 98.7 with SilkMTP; 82% faster than without MTP, 33% faster than with its MTP. Mistral 5 Nano: 43.1 with its MTP, 51.7 with SilkMTP; 20% faster than with its MTP." width="520"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/results-en-dark.svg"><img src="assets/results-en-light.svg" alt="Bar chart, tokens per second. Qwen4-35B-A3B: 58.3 without MTP, 78.0 with its MTP, 109.4 with SilkMTP; 88% faster than without MTP, 40% faster than with its MTP. Mistral 5 Nano: 33.6 without MTP, 42.8 with its MTP, 52.5 with SilkMTP; 59% faster than without MTP, 23% faster than with its MTP." width="520"></picture>
 </p>
 
 <p>
 <picture><source media="(prefers-color-scheme: dark)" srcset="assets/promises-en-dark.svg"><img src="assets/promises-en-light.svg" alt="Faster, word after word. Same model, same quality. One setting: --silk." width="520"></picture>
 </p>
 
-**Good to know.** Every speed was measured on one AMD Strix Halo machine, one request at a time: 52 prompts for Qwen4, 64 for Mistral 5 Nano, where the official MTP runs at its best setting. No measurable loss of quality on 20,160 tokens of human text, checked on Qwen4. Everything is in the [benchmarks](docs/benchmarks.md). SilkHead needs **Vulkan**: with CUDA or Metal, see [which file to take](docs/install.md#before-you-start).
+**Good to know.** Every speed was measured on one AMD Strix Halo machine, one request at a time, with the published version: 52 prompts for Qwen4, 64 for Mistral 5 Nano, where the official MTP runs at its best setting. No measurable loss of quality on 20,160 tokens of human text, checked on Qwen4 against the official llama.cpp. A second file for Qwen4 runs on the official llama.cpp with nothing to build: **+14% against the original MTP** (see the [benchmarks](docs/benchmarks.md#with-the-official-llamacpp)). Everything is in the [benchmarks](docs/benchmarks.md). SilkHead needs **Vulkan**: with CUDA or Metal, see [which file to take](docs/install.md#before-you-start).
 
 ## Supported models
 
@@ -31,8 +31,10 @@ The same measurements, with every model tested so far:
 
 | Model | Gain | State | |
 |---|---|---|---|
-| **Qwen4-35B-A3B** | **82%** faster than without MTP, **33%** faster than with its MTP | ready and measured, with our assistant | [its page](models/qwen4.md) |
-| **Mistral 5 Nano** | **20%** faster than with its MTP | supported and measured, with Mistral's own assistant; ours is still to come | [its page](models/mistral5.md) |
+| **Qwen4-35B-A3B** | **88%** faster than without MTP, **40%** faster than with its MTP | ready and measured, with our assistant | [its page](models/qwen4.md) |
+| **Mistral 5 Nano** | **59%** faster than without MTP, **23%** faster than with its MTP | supported and measured, with Mistral's own assistant; ours is still to come | [its page](models/mistral5.md) |
+
+**Downloads:** [Qwen4](https://huggingface.co/SilenceKatharos/Qwen4-35B-A3B-SilkMTP-GGUF) · [Mistral 5 Nano](https://huggingface.co/SilenceKatharos/Mistral-5-Nano-Preview-SilkMTP-GGUF) · [our llama.cpp](https://github.com/SilenceKatharos/llama.cpp/tree/silk). The large models are not modified: the pages link to them.
 
 ## How it works
 
@@ -85,7 +87,7 @@ Several ideas come from other teams, starting with [SpecVocab](https://arxiv.org
 @software{silkmtp2026,
   author = {SilenceKatharos},
   title  = {SilkMTP: faster text generation with a better MTP assistant},
-  year   = {2026}
+  year   = {2026},
+  url    = {https://github.com/SilenceKatharos/SilkMTP}
 }
 ```
-

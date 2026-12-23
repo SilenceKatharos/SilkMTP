@@ -16,19 +16,19 @@
 
 ## Résultats
 
-Une demande à la fois, 52 questions publiques, AMD Strix Halo :
+Une demande à la fois, 52 questions publiques, AMD Strix Halo : **88 % plus vite que sans MTP**, 40 % plus vite que le MTP d'origine.
 
 <p>
-<picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/results-qwen4-fr-dark.svg"><img src="../../assets/results-qwen4-fr-light.svg" alt="Barres, tokens par seconde. Qwen4-35B-A3B : 54,3 sans MTP, 74,4 avec son MTP, 98,7 avec SilkMTP ; 82 % plus vite que sans MTP, 33 % plus vite qu’avec son MTP." width="520"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/results-qwen4-fr-dark.svg"><img src="../../assets/results-qwen4-fr-light.svg" alt="Barres, tokens par seconde. Qwen4-35B-A3B : 58,3 sans MTP, 78,0 avec son MTP, 109,4 avec SilkMTP ; 88 % plus vite que sans MTP, 40 % plus vite qu’avec son MTP." width="520"></picture>
 </p>
 
 | | tokens/s | contre sans MTP | contre MTP d'origine |
 |---|---|---|---|
-| llama.cpp officiel, sans MTP | 54,3 | référence | |
-| llama.cpp officiel, MTP d'origine | 74,4 | +37 % [+29 ; +47] | référence |
-| **SilkMTP** | **98,7** | **+82 % [+72 ; +94]** | **+33 % [+31 ; +35]** |
+| llama.cpp officiel, sans MTP | 58,3 | référence | |
+| llama.cpp officiel, MTP d'origine | 78,0 | +33,8 % [+26,6 ; +42,4] | référence |
+| **SilkMTP** (la version publiée, `--silk`) | **109,4** | **+87,7 % [+77,8 ; +100,1]** | **+40,3 % [+37,2 ; +43,5]** |
 
-Tous les détails : [les mesures](../docs/benchmarks.md).
+Une séance le 23 décembre 2026, températures 0 et 1, 208 réponses par ligne. Le second fichier, le « plain », tourne sur le llama.cpp officiel sans rien compiler : +14,2 % [+11,9 ; +16,2] contre le MTP d'origine (89,0 tokens/s, autre séance de la même nuit). Tous les détails : [les mesures](../docs/benchmarks.md).
 
 ## Nos réglages
 

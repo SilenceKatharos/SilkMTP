@@ -4,7 +4,7 @@
 
 [English version](../../docs/install.md) · [Retour à SilkMTP](../README.md)
 
-*Ces commandes n'ont pas encore été rejouées depuis une copie propre, et la version publiée n'a pas encore fait tourner le vrai modèle sur Strix Halo. Les vitesses de ces pages viennent de notre version de travail.*
+*Cette page a été suivie du début à la fin, en collant chaque bloc tel quel, sur Fedora 44 avec un Strix Halo et le vrai modèle, et sur Ubuntu 24.04 avec un petit modèle d’essai et sans carte graphique. Les vitesses des résultats principaux viennent de la version publiée ; le gain de chaque partie a été mesuré avant, sur notre version de travail.*
 
 <p>
 <picture><source media="(prefers-color-scheme: dark)" srcset="../../assets/install-fr-dark.svg"><img src="../../assets/install-fr-light.svg" alt="1. Compiler notre version de llama.cpp. 2. La lancer avec --silk et les deux fichiers : le grand modèle, 32 Go, et notre assistant, 1,36 Go. 3. Vérifier que des devinettes sont acceptées et que SilkHead travaille." width="520"></picture>
@@ -73,7 +73,9 @@ cmake --version | head -1; hf --version; jq --version
 vulkaninfo --summary | grep -E "deviceName|deviceType"
 ```
 
-Vous devez voir une ligne `deviceName` qui nomme votre puce graphique. Sur Strix Halo, chez nous : `AMD Radeon 8060S Graphics (RADV STRIX_HALO)`. Si vous ne voyez que `llvmpipe`, il n’y a pas de carte pour Vulkan : `--list-devices` affichera `(none)` à l’étape 1. **SilkMTP n’a d’intérêt qu’avec une carte Vulkan** : nous ne l’avons mesuré que là. Sans carte, vous pouvez quand même suivre la page pour essayer que tout démarre (ajoutez `-ngl 0 -ngld 0` à la commande de l’étape 3), mais la vitesse n’aura aucun sens : sans vraie carte graphique, SilkMTP peut même être plus lent que sans lui. C’est normal. Voir aussi [Si ça ne marche pas](#si-ça-ne-marche-pas).
+`vulkaninfo` peut aussi afficher une ligne `llvmpipe` et des lignes `WARNING`. C’est normal tant qu’une ligne nomme votre carte graphique. Vous devez voir une ligne `deviceName` qui la nomme. Sur Strix Halo, chez nous : `AMD Radeon 8060S Graphics (RADV STRIX_HALO)`. Si vous ne voyez que `llvmpipe`, il n’y a pas de carte pour Vulkan : `--list-devices` affichera `(none)` à l’étape 1. **SilkMTP n’a d’intérêt qu’avec une carte Vulkan** : nous ne l’avons mesuré que là. Sans carte, vous pouvez quand même suivre la page pour essayer que tout démarre (ajoutez `-ngl 0 -ngld 0` à la commande de l’étape 3), mais la vitesse n’aura aucun sens : sans vraie carte graphique, SilkMTP peut même être plus lent que sans lui. C’est normal. Voir aussi [Si ça ne marche pas](#si-ça-ne-marche-pas).
+
+`hf` peut afficher un message disant qu’une nouvelle version existe (`hf update`) : ignorez-le.
 
 **Créer un dossier de travail.** Tout ce qui suit s'y trouve :
 
@@ -90,7 +92,7 @@ cd ~/silkmtp
 git clone --depth 1 --branch silk --single-branch https://github.com/SilenceKatharos/llama.cpp
 ```
 
-Vous avez maintenant un dossier `~/silkmtp/llama.cpp`. `--depth 1` ne prend que la dernière version, pas tout l’historique : le dossier pèse environ 215 Mo, contre environ 473 Mo pour l’historique seul. Compilez-le :
+Vous avez maintenant un dossier `~/silkmtp/llama.cpp`. `--depth 1` ne prend que la dernière version, pas tout l’historique : le dossier pèse environ 255 Mo, contre environ 473 Mo pour l’historique seul. Compilez-le :
 
 ```sh
 cd ~/silkmtp/llama.cpp
@@ -98,7 +100,7 @@ cmake -B build -DGGML_VULKAN=ON -DCMAKE_BUILD_TYPE=Release
 cmake --build build -j 8
 ```
 
-Chez nous, cela a pris 5 min 45 s sur une machine à 32 fils, et 6 min 36 s sur une machine à 6 cœurs. Cela affiche beaucoup, sans barre de progression. À la fin, les dernières lignes disent `Built target`. Vous verrez peut-être une ligne `UI: download dist.tar.gz.sha256 ... failed` suivie de `HF download succeeded` : c’est normal.
+Comptez environ 4 à 7 minutes selon la machine (5 min 45 s sur une machine à 32 fils, 6 min 36 s sur une machine à 6 cœurs). Cela affiche beaucoup, sans barre de progression. À la fin, les dernières lignes disent `Built target`. Vous verrez peut-être une ligne `UI: download dist.tar.gz.sha256 ... failed` suivie de `HF download succeeded` : c’est normal.
 
 La compilation **télécharge des fichiers** :
 
@@ -154,7 +156,7 @@ cd ~/silkmtp
 
 Si une ligne dit `FAILED`, relancez la ligne `hf download` de ce fichier : elle reprend et répare le fichier.
 
-**Si vous avez déjà un des fichiers.** Sautez le `hf download` correspondant. Le dossier `~/silkmtp/models` doit contenir les fichiers avec les noms exacts du tableau ci-dessus : `Qwen4-35B-A3B-SilkMTP-head.gguf` directement dedans, et les deux parties du grand modèle dans un sous-dossier `UD-IQ4_XS`. Copiez-les ou liez-les (par exemple `ln -s /home/vous/models/UD-IQ4_XS ~/silkmtp/models/UD-IQ4_XS`, avec votre propre chemin ; `ls -lL` montre alors les vraies tailles). Lancez la vérification des sommes : elle dit si vos copies sont les bonnes.
+**Si vous avez déjà un des fichiers.** Sautez le `hf download` correspondant. (Pour le fichier de l’assistant : `ln -s /home/vous/downloads/Qwen4-35B-A3B-SilkMTP-head.gguf ~/silkmtp/models/Qwen4-35B-A3B-SilkMTP-head.gguf`, avec votre propre chemin.) Le dossier `~/silkmtp/models` doit contenir les fichiers avec les noms exacts du tableau ci-dessus : `Qwen4-35B-A3B-SilkMTP-head.gguf` directement dedans, et les deux parties du grand modèle dans un sous-dossier `UD-IQ4_XS`. Copiez-les ou liez-les (par exemple `ln -s /home/vous/models/UD-IQ4_XS ~/silkmtp/models/UD-IQ4_XS`, avec votre propre chemin ; `ls -lL` montre alors les vraies tailles). Lancez la vérification des sommes : elle dit si vos copies sont les bonnes.
 
 ## Étape 3. Lancer le serveur
 
@@ -209,7 +211,9 @@ Vous devez voir quatre nombres. Trois doivent être au-dessus de 0 :
 | `draft_n` | plus de 0 : l'assistant a fait des devinettes |
 | `draft_n_accepted` | plus de 0 : des devinettes sont acceptées |
 | `coarse_steps` | plus de 0 : SilkHead travaille |
-| `predicted_per_second` | votre vitesse |
+| `predicted_per_second` | la vitesse de cette première demande |
+
+La première demande est plus lente que les suivantes (40 tokens par seconde chez notre testeur, 61 lors d’un autre essai). C’est l’[étape 5](#étape-5-mesurer-votre-propre-gain) qui donne la vraie vitesse.
 
 Si un champ dit `null`, le serveur n'a pas fait cette partie : voir [Si ça ne marche pas](#si-ça-ne-marche-pas).
 
@@ -236,9 +240,9 @@ chmod +x ~/silkmtp/speed.sh
 ~/silkmtp/speed.sh
 ```
 
-Vous devez voir une ligne : `... tokens par seconde (moyenne de 5 demandes)`. Notez le nombre.
+Vous devez voir une ligne : `... tokens par seconde (moyenne de 5 demandes)`. Notez le nombre. Sur cette même question, notre testeur sur un Strix Halo a mesuré **87,7 tokens par seconde avec SilkMTP** et **57,8 sans** : **+52 %**.
 
-**Sans SilkMTP.** Arrêtez le serveur (le second ne peut pas démarrer tant que le premier tient encore le port 8080 : le bloc attend cela), lancez le même grand modèle seul, avec les réglages ordinaires, et chronométrez :
+**Sans SilkMTP.** Ce bloc écrit les messages de ce serveur dans `server-without.log`. Arrêtez le serveur (le second ne peut pas démarrer tant que le premier tient encore le port 8080 : le bloc attend cela), lancez le même grand modèle seul, avec les réglages ordinaires, et chronométrez :
 
 ```sh
 cd ~/silkmtp
@@ -252,7 +256,7 @@ for i in $(seq 1 300); do case "$(ps -o stat= -p $(cat server.pid) 2>/dev/null)"
 ~/silkmtp/speed.sh
 ```
 
-Comparez les deux nombres. C'est un contrôle rapide sur une seule question. Pour un chiffre juste, prenez vos propres questions, plusieurs fois, en alternant les deux réglages (voir [régler pour votre machine](#régler-pour-votre-machine)).
+Comparez les deux nombres. **Le gain dépend du texte** : plus faible sur une explication comme celle-ci, plus fort sur du code. En moyenne, il est de +88 % sur nos 52 questions (voir les [benchmarks](benchmarks.md#le-résultat-principal)). Si votre gain est très loin de ces chiffres, voir [Si ça ne marche pas](#si-ça-ne-marche-pas). C'est un contrôle rapide sur une seule question. Pour un chiffre juste, prenez vos propres questions, plusieurs fois, en alternant les deux réglages (voir [régler pour votre machine](#régler-pour-votre-machine)).
 
 Quand vous avez fini, arrêtez le serveur :
 
@@ -296,7 +300,7 @@ Vérifiez les sommes (chaque ligne doit finir par `OK`) :
 ```sh
 cd ~/silkmtp/models
 sha256sum -c <<'EOT'
-2da025c27d34a3c4ef2eabb7bc8d6412eef2d83cbffd673e1f3aa844964c3bee  Mistral-5-Nano-Preview-SilkMTP-head.gguf
+a0c87ca914f56f5e6f7662add88d90a2867615b91ab5317f840d065c30811567  Mistral-5-Nano-Preview-SilkMTP-head.gguf
 ddd9c24d20d8d7b0d7c0a0f20a57f547eb09296ad45817645e0c3a2baa1d6347  NemoChonk-Nano-95B-A7B-Preview-MXFP4.gguf
 EOT
 cd ~/silkmtp
