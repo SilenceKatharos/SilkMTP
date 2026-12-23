@@ -134,6 +134,8 @@ python3 silkmtp_bench.py --model Qwen4-35B-A3B-UD-IQ4_XS-00001-of-00002.gguf \
   --head Qwen4-35B-A3B-SilkMTP-head.gguf --mtp mtp-Qwen4-35B-A3B-Q4_K.gguf --out results/
 ```
 
+With this script, on our machine and in another session (27 minutes), we got 58.6, 78.2 and 108.1 tokens/s: **+84.6% [+74.7; +97.0]** against no MTP and **+38.2% [+34.7; +41.6]** against the original MTP. That is a little less than the main result, and within its range.
+
 It runs the 52 questions at temperatures 0 and 1, one request at a time, without MTP, with the model's own MTP (if you give `--mtp`) and with SilkMTP, in mirror order, then prints the table with 95 % ranges. 28 of the questions are downloaded from their source ([licences](../tools/bench/NOTICE.md)). Expect other speeds on other hardware: compare the gains and their ranges, not the raw numbers.
 
 ## Limits

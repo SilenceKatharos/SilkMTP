@@ -12,7 +12,7 @@
 - Two builds of `llama-server`: the official llama.cpp, and [our branch](../../docs/install.md#step-1-get-the-code-and-build-it) (see the install page).
 - The model, our head file, and, if you want the third line of the table, the model's own MTP file.
 - A network connection the first time: 28 of the 52 questions are downloaded from their source, not copied here (see [NOTICE.md](NOTICE.md)).
-- Time: 7 server starts of 104 questions each. Plan about an hour for Qwen4.
+- Time: 7 server starts of 104 questions each. Qwen4 took us 27 minutes.
 
 ## Run it
 

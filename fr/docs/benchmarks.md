@@ -134,6 +134,8 @@ python3 silkmtp_bench.py --model Qwen4-35B-A3B-UD-IQ4_XS-00001-of-00002.gguf \
   --head Qwen4-35B-A3B-SilkMTP-head.gguf --mtp mtp-Qwen4-35B-A3B-Q4_K.gguf --out resultats/
 ```
 
+Avec ce script, sur notre machine et dans une autre séance (27 minutes), nous avons obtenu 58,6, 78,2 et 108,1 tokens/s : **+84,6 % [+74,7 ; +97,0]** contre sans MTP et **+38,2 % [+34,7 ; +41,6]** contre le MTP d'origine. C'est un peu moins que le résultat principal, et dans sa fourchette.
+
 Il passe les 52 questions à température 0 et 1, une demande à la fois, sans MTP, avec le MTP d'origine du modèle (si vous donnez `--mtp`) et avec SilkMTP, en ordre miroir, puis affiche le tableau avec ses fourchettes à 95 %. 28 des questions sont téléchargées à leur source ([licences](../../tools/bench/NOTICE.md)). Sur un autre matériel, attendez-vous à d'autres vitesses : comparez les gains et leurs fourchettes, pas les chiffres bruts.
 
 ## Limites
