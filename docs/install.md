@@ -35,8 +35,8 @@ The steps: [build our llama.cpp](#step-1-get-the-code-and-build-it), [download t
 | Your machine | `Qwen4-35B-A3B-SilkMTP-head.gguf`, with our build and `--silk` | `Qwen4-35B-A3B-SilkMTP-head-plain.gguf`, with the official llama.cpp |
 |---|---|---|
 | AMD, Intel or NVIDIA, **built with Vulkan** | should work; the gain will differ | should work |
-| NVIDIA, **built with CUDA** | **not recommended**: SilkHead would run on the processor | should work |
-| Mac, **Metal** | **not recommended**: same reason | should work |
+| NVIDIA, **built with CUDA** | loads, but **SilkHead turns itself off**: less to gain; not tried | should work |
+| Mac, **Metal** | same as CUDA; not tried | should work |
 
 "Should work" means that we have not tried it with the real model. On an NVIDIA card, build with Vulkan as in [step 1](#step-1-get-the-code-and-build-it), or take the `plain` file. If you try another machine, tell us what you get.
 
@@ -212,7 +212,7 @@ You should see four numbers. Three of them must be above 0:
 |---|---|
 | `draft_n` | above 0: the assistant made guesses |
 | `draft_n_accepted` | above 0: guesses are accepted |
-| `coarse_steps` | above 0: SilkHead is at work |
+| `coarse_steps` | above 0: SilkHead is at work (`null` without a Vulkan card: it turns itself off) |
 | `predicted_per_second` | the speed of this first request |
 
 The first request is slower than the next ones (40 tokens per second for our tester, 61 in another try). [Step 5](#step-5-measure-your-own-gain) gives the real speed.

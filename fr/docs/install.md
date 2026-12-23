@@ -35,8 +35,8 @@ Les étapes : [compiler notre llama.cpp](#étape-1-récupérer-le-code-et-le-com
 | Votre machine | `Qwen4-35B-A3B-SilkMTP-head.gguf`, avec notre version et `--silk` | `Qwen4-35B-A3B-SilkMTP-head-plain.gguf`, avec le llama.cpp officiel |
 |---|---|---|
 | AMD, Intel ou NVIDIA, **compilé avec Vulkan** | devrait marcher ; le gain sera différent | devrait marcher |
-| NVIDIA, **compilé avec CUDA** | **déconseillé** : SilkHead passerait par le processeur | devrait marcher |
-| Mac, **Metal** | **déconseillé** : même raison | devrait marcher |
+| NVIDIA, **compilé avec CUDA** | se charge, mais **SilkHead se coupe tout seul** : moins à gagner ; pas essayé | devrait marcher |
+| Mac, **Metal** | comme CUDA ; pas essayé | devrait marcher |
 
 « Devrait marcher » veut dire que nous ne l'avons pas essayé avec le vrai modèle. Sur une carte NVIDIA, compilez avec Vulkan comme à l'étape 1, ou prenez le fichier `plain`. Si vous essayez une autre machine, dites-nous ce que vous obtenez.
 
@@ -212,7 +212,7 @@ Vous devez voir quatre nombres. Trois doivent être au-dessus de 0 :
 |---|---|
 | `draft_n` | plus de 0 : l'assistant a fait des devinettes |
 | `draft_n_accepted` | plus de 0 : des devinettes sont acceptées |
-| `coarse_steps` | plus de 0 : SilkHead travaille |
+| `coarse_steps` | plus de 0 : SilkHead travaille (`null` sans carte Vulkan : il se coupe tout seul) |
 | `predicted_per_second` | la vitesse de cette première demande |
 
 La première demande est plus lente que les suivantes (40 tokens par seconde chez notre testeur, 61 lors d’un autre essai). C’est l’[étape 5](#étape-5-mesurer-votre-propre-gain) qui donne la vraie vitesse.
