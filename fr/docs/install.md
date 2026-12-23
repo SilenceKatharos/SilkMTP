@@ -138,7 +138,7 @@ ls -lL ~/silkmtp/models ~/silkmtp/models/UD-IQ4_XS
 
 | Fichier | Taille en octets |
 |---|---|
-| `models/Qwen4-35B-A3B-SilkMTP-head.gguf` | 1,36 Go |
+| `models/Qwen4-35B-A3B-SilkMTP-head.gguf` | 1 358 064 160 (1,36 Go) |
 | `models/UD-IQ4_XS/Qwen4-35B-A3B-UD-IQ4_XS-00001-of-00002.gguf` | 20 516 282 464 (20,5 Go) |
 | `models/UD-IQ4_XS/Qwen4-35B-A3B-UD-IQ4_XS-00002-of-00002.gguf` | 11 520 258 240 (11,5 Go) |
 
@@ -157,6 +157,8 @@ cd ~/silkmtp
 Si une ligne dit `FAILED`, relancez la ligne `hf download` de ce fichier : elle reprend et répare le fichier.
 
 **Si vous avez déjà un des fichiers.** Sautez le `hf download` correspondant. (Pour le fichier de l’assistant : `ln -s /home/vous/downloads/Qwen4-35B-A3B-SilkMTP-head.gguf ~/silkmtp/models/Qwen4-35B-A3B-SilkMTP-head.gguf`, avec votre propre chemin.) Le dossier `~/silkmtp/models` doit contenir les fichiers avec les noms exacts du tableau ci-dessus : `Qwen4-35B-A3B-SilkMTP-head.gguf` directement dedans, et les deux parties du grand modèle dans un sous-dossier `UD-IQ4_XS`. Copiez-les ou liez-les (par exemple `ln -s /home/vous/models/UD-IQ4_XS ~/silkmtp/models/UD-IQ4_XS`, avec votre propre chemin ; `ls -lL` montre alors les vraies tailles). Lancez la vérification des sommes : elle dit si vos copies sont les bonnes.
+
+**Une autre taille du grand modèle ?** Vous n'êtes pas obligé de prendre `UD-IQ4_XS`. L'assistant marche avec d'autres versions GGUF de Qwen4-35B-A3B : donnez l'autre fichier à `-m`. Nous avons essayé `UD-Q4_K_XL` (36 Go) sur 12 questions : 106,2 tokens par seconde avec SilkMTP, 53,8 sans ; sur les mêmes questions, `UD-IQ4_XS` donne 108,7 et 58,8. Nous n'avons pas essayé les Q5, Q6 ni `Q8_0` (60 Go) : ils devraient marcher, mais un fichier plus gros demande plus de mémoire et se lit moins vite. Le fichier de l'assistant reste le même.
 
 ## Étape 3. Lancer le serveur
 
@@ -240,7 +242,7 @@ chmod +x ~/silkmtp/speed.sh
 ~/silkmtp/speed.sh
 ```
 
-Vous devez voir une ligne : `... tokens par seconde (moyenne de 5 demandes)`. Notez le nombre. Sur cette même question, notre testeur sur un Strix Halo a mesuré **87,7 tokens par seconde avec SilkMTP** et **57,8 sans** : **+52 %**.
+Vous devez voir une ligne : `... tokens par seconde (moyenne de 5 demandes)`. Notez le nombre. Sur la même question, posée en anglais, notre testeur sur un Strix Halo a mesuré **87,7 tokens par seconde avec SilkMTP** et **57,8 sans** : **+52 %**.
 
 **Sans SilkMTP.** Ce bloc écrit les messages de ce serveur dans `server-without.log`. Arrêtez le serveur (le second ne peut pas démarrer tant que le premier tient encore le port 8080 : le bloc attend cela), lancez le même grand modèle seul, avec les réglages ordinaires, et chronométrez :
 
@@ -252,7 +254,7 @@ nohup llama.cpp/build/bin/llama-server \
   -m models/UD-IQ4_XS/Qwen4-35B-A3B-UD-IQ4_XS-00001-of-00002.gguf \
   -ngl 999 --port 8080 > server-without.log 2>&1 &
 echo $! > server.pid
-for i in $(seq 1 300); do case "$(ps -o stat= -p $(cat server.pid) 2>/dev/null)" in ""|Z*) echo "le serveur s’est arrêté : lisez server.log"; break;; esac; curl -sf http://127.0.0.1:8080/health >/dev/null && break; sleep 2; done
+for i in $(seq 1 300); do case "$(ps -o stat= -p $(cat server.pid) 2>/dev/null)" in ""|Z*) echo "le serveur s’est arrêté : lisez server-without.log"; break;; esac; curl -sf http://127.0.0.1:8080/health >/dev/null && break; sleep 2; done
 ~/silkmtp/speed.sh
 ```
 
@@ -326,7 +328,7 @@ echo $! > server.pid
 for i in $(seq 1 300); do case "$(ps -o stat= -p $(cat server.pid) 2>/dev/null)" in ""|Z*) echo "le serveur s’est arrêté : lisez server.log"; break;; esac; curl -sf http://127.0.0.1:8080/health >/dev/null && break; sleep 2; done; curl -s http://127.0.0.1:8080/health
 ```
 
-Vérifiez ensuite avec le bloc `curl` de l'[étape 4](#étape-4-vérifier-que-ça-marche) : `draft_n_accepted` et `coarse_steps` doivent être au-dessus de 0. Le fichier de l'assistant de ce modèle porte sa propre table d'arrêt : les messages de démarrage montrent donc son propre coût d'un mot de plus, pas 3,40 ms (5,39 ms dans notre fichier). Voir la [page Mistral 5 Nano](../models/mistral5.md).
+Vérifiez ensuite avec le bloc `curl` de l'[étape 4](#étape-4-vérifier-que-ça-marche) : `draft_n_accepted` et `coarse_steps` doivent être au-dessus de 0. Le fichier de l'assistant de ce modèle porte sa propre table d'arrêt : les messages de démarrage montrent donc son propre coût d'un mot de plus, pas 3,40 ms (5,39 ms dans notre fichier), et `K = 2048`. Nous avons lancé cette partie sur notre Strix Halo avec ces fichiers : sur la question de l’étape 5 posée en anglais, 45,1 tokens par seconde. Voir la [page Mistral 5 Nano](../models/mistral5.md).
 
 ## Régler pour votre machine
 

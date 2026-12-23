@@ -138,7 +138,7 @@ ls -lL ~/silkmtp/models ~/silkmtp/models/UD-IQ4_XS
 
 | File | Size in bytes |
 |---|---|
-| `models/Qwen4-35B-A3B-SilkMTP-head.gguf` | 1.36 GB |
+| `models/Qwen4-35B-A3B-SilkMTP-head.gguf` | 1,358,064,160 (1.36 GB) |
 | `models/UD-IQ4_XS/Qwen4-35B-A3B-UD-IQ4_XS-00001-of-00002.gguf` | 20,516,282,464 (20.5 GB) |
 | `models/UD-IQ4_XS/Qwen4-35B-A3B-UD-IQ4_XS-00002-of-00002.gguf` | 11,520,258,240 (11.5 GB) |
 
@@ -157,6 +157,8 @@ cd ~/silkmtp
 If a line says `FAILED`, run the `hf download` line of that file again: it resumes and repairs the file.
 
 **If you already have one of the files.** Skip the matching `hf download`. (For the assistant's file: `ln -s /home/you/downloads/Qwen4-35B-A3B-SilkMTP-head.gguf ~/silkmtp/models/Qwen4-35B-A3B-SilkMTP-head.gguf`, with your own path.) The folder `~/silkmtp/models` must hold the files with the exact names of the table above: `Qwen4-35B-A3B-SilkMTP-head.gguf` straight in it, and the two parts of the large model in a sub-folder `UD-IQ4_XS`. Copy or link them (for example `ln -s /home/you/models/UD-IQ4_XS ~/silkmtp/models/UD-IQ4_XS`, with your own path; `ls -lL` then shows the real sizes). Run the sum check: it tells you if your copies are the right ones.
+
+**Another size of the large model?** You are not tied to `UD-IQ4_XS`. The assistant works with other GGUF versions of Qwen4-35B-A3B: give the other file to `-m`. We tried `UD-Q4_K_XL` (36 GB) on 12 questions: 106.2 tokens per second with SilkMTP, 53.8 without; on the same questions, `UD-IQ4_XS` gave 108.7 and 58.8. We have not tried Q5, Q6 or `Q8_0` (60 GB): they should work, but a bigger file needs more memory and is slower to read. The assistant's file stays the same.
 
 ## Step 3. Start the server
 
@@ -252,7 +254,7 @@ nohup llama.cpp/build/bin/llama-server \
   -m models/UD-IQ4_XS/Qwen4-35B-A3B-UD-IQ4_XS-00001-of-00002.gguf \
   -ngl 999 --port 8080 > server-without.log 2>&1 &
 echo $! > server.pid
-for i in $(seq 1 300); do case "$(ps -o stat= -p $(cat server.pid) 2>/dev/null)" in ""|Z*) echo "the server stopped: read server.log"; break;; esac; curl -sf http://127.0.0.1:8080/health >/dev/null && break; sleep 2; done
+for i in $(seq 1 300); do case "$(ps -o stat= -p $(cat server.pid) 2>/dev/null)" in ""|Z*) echo "the server stopped: read server-without.log"; break;; esac; curl -sf http://127.0.0.1:8080/health >/dev/null && break; sleep 2; done
 ~/silkmtp/speed.sh
 ```
 
@@ -326,7 +328,7 @@ echo $! > server.pid
 for i in $(seq 1 300); do case "$(ps -o stat= -p $(cat server.pid) 2>/dev/null)" in ""|Z*) echo "the server stopped: read server.log"; break;; esac; curl -sf http://127.0.0.1:8080/health >/dev/null && break; sleep 2; done; curl -s http://127.0.0.1:8080/health
 ```
 
-Then check with the `curl` block of [step 4](#step-4-check-that-it-works): `draft_n_accepted` and `coarse_steps` must be above 0. The assistant's file for this model carries its own stopping table, so the start-up messages show its own cost for one more word, not 3.40 ms (5.39 ms in our file). See the [Mistral 5 Nano page](../models/mistral5.md).
+Then check with the `curl` block of [step 4](#step-4-check-that-it-works): `draft_n_accepted` and `coarse_steps` must be above 0. The assistant's file for this model carries its own stopping table, so the start-up messages show its own cost for one more word, not 3.40 ms (5.39 ms in our file), and `K = 2048`. We ran this part on our Strix Halo with these files: on the question of step 5, 45.1 tokens per second. See the [Mistral 5 Nano page](../models/mistral5.md).
 
 ## Tune for your machine
 
