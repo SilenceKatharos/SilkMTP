@@ -12,7 +12,7 @@
 - Deux compilations de `llama-server` : le llama.cpp officiel, et [notre branche](../docs/install.md) (voir la page d'installation).
 - Le modèle, notre fichier de tête, et, pour la troisième ligne du tableau, le fichier MTP d'origine du modèle.
 - Une connexion au réseau la première fois : 28 des 52 questions sont téléchargées à leur source, pas recopiées ici (voir [NOTICE.md](../../tools/bench/NOTICE.md)).
-- Du temps : 7 démarrages de serveur de 104 questions chacun. Prévoir environ une heure pour Qwen4.
+- Du temps : 7 démarrages de serveur de 104 questions chacun. Qwen4 nous a pris 27 minutes.
 
 ## Le lancer
 
