@@ -24,7 +24,7 @@ Another maker, another model, and the method still works: **SilkMTP writes 59% f
 
 52.5 is the average of two measurements of SilkMTP, 52.9 and 52.2. With the settings switched off, 7 texts out of 8 were identical to the official ones; on the 8th, the official llama.cpp itself gives two different texts depending on the pass.
 
-**[SilkHead](../docs/silkhead.md) alone is pure time saved.** The assistant makes the same guesses, and as many are accepted. At temperature 0, the 21 texts we could compare were identical, 21 out of 21. The return to the full vocabulary was needed only once in 13,449 guesses. Its own gain was measured in another session, on other prompts: it is given on the [SilkHead page](../docs/silkhead.md).
+**[SilkHead](../docs/silkhead.md) alone is pure time saved.** The assistant makes the same guesses, and as many are accepted. In that earlier session, the 21 texts we could compare at temperature 0 were identical, 21 out of 21. The return to the full vocabulary was needed only once in 13,449 guesses. Its own gain was measured in another session, on other prompts: it is given on the [SilkHead page](../docs/silkhead.md).
 
 ### Four requests at once
 

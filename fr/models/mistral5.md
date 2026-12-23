@@ -24,7 +24,7 @@ Un autre fabricant, un autre modèle, et la méthode marche encore : **SilkMTP �
 
 52,5 est la moyenne de deux mesures de SilkMTP, 52,9 et 52,2. Réglages coupés, 7 textes sur 8 étaient identiques à ceux de l'officiel ; sur le 8e, le llama.cpp officiel donne lui-même deux textes différents selon les passages.
 
-**[SilkHead](../docs/silkhead.md) seul, c'est du temps gagné pur.** L'assistant fait les mêmes devinettes, et autant sont acceptées. À température 0, les 21 textes que nous pouvions comparer étaient identiques, 21 sur 21. Le retour au dictionnaire complet n'a servi qu'une fois en 13 449 devinettes. Son gain propre a été mesuré dans une autre séance, sur d'autres questions : il est donné sur la [page de SilkHead](../docs/silkhead.md).
+**[SilkHead](../docs/silkhead.md) seul, c'est du temps gagné pur.** L'assistant fait les mêmes devinettes, et autant sont acceptées. Dans cette séance plus ancienne, les 21 textes que nous pouvions comparer à température 0 étaient identiques, 21 sur 21. Le retour au dictionnaire complet n'a servi qu'une fois en 13 449 devinettes. Son gain propre a été mesuré dans une autre séance, sur d'autres questions : il est donné sur la [page de SilkHead](../docs/silkhead.md).
 
 ### Quatre demandes en même temps
 

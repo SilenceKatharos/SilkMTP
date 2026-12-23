@@ -6,7 +6,7 @@
 
 > **This option changes the text, and it is off by default.** Everything else in SilkMTP leaves the odds of the text unchanged.
 
-**In one sentence.** When the exact check refuses a guessed word, this option keeps it anyway if the large model was seriously considering it: +3.6% speed, with no loss seen on 3,361 questions.
+**In one sentence.** When the exact check refuses a guessed word, this option keeps it anyway if the large model was seriously considering it: +3.6% speed, with no loss overall on 3,361 questions; French is less certain.
 
 ## The problem
 

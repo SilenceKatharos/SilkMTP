@@ -108,7 +108,7 @@ SilkHead is compared with other methods, for the same amount of reading, on [its
 
 ## Quality
 
-- **The published version against the official llama.cpp of the same base** (Qwen4): with our settings switched off, 20 texts out of 20 identical. With them on, the likelihood of human text changes by −0.0011 nat per token [−0.0033; +0.0012], on 20,160 tokens (English, French, code, JSON, non-Latin scripts). The limit, 0.01, was written before measuring. In French alone: +0.0062 [+0.0025; +0.0101], so a slight loss in French is not excluded.
+- **The published version against the official llama.cpp of the same base** (Qwen4): with our settings switched off, 20 texts out of 20 identical. With them on, the likelihood of human text changes by −0.0011 nat per token [−0.0033; +0.0012], on 20,160 tokens (English, French, code, JSON, non-Latin scripts). The limit, 0.01, was written before measuring. In French alone: +0.0062 [+0.0025; +0.0101], a small loss, whose upper end just passes the limit. The other groups show none.
 - **A check that did not settle anything.** We also read again, at temperature 0, the texts written by SilkMTP, to see whether the official engine would have written the same. It cannot tell: the official engine, read again by the same tool, already differs from itself on 3.9% of the tokens (original MTP 3.4%, SilkMTP 3.3%).
 - **Four requests, non-Latin scripts** (working version): +0.0064 [−0.0014; +0.0146] on 16 texts, for the change of method alone. The range includes zero but goes beyond the limit: a slight loss is not excluded.
 - **Random draws**: no bias found on a small model whose exact odds are known, 84,000 to 88,000 tokens per run.

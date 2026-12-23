@@ -6,7 +6,7 @@
 
 > **Cette option change le texte, et elle est coupée par défaut.** Tout le reste de SilkMTP laisse les chances du texte inchangées.
 
-**En une phrase.** Quand la vérification exacte refuse un mot deviné, cette option le garde quand même si le grand modèle l'envisageait sérieusement : +3,6 % de vitesse, sans perte constatée sur 3 361 questions.
+**En une phrase.** Quand la vérification exacte refuse un mot deviné, cette option le garde quand même si le grand modèle l'envisageait sérieusement : +3,6 % de vitesse, sans perte constatée dans l’ensemble sur 3 361 questions ; le français est moins sûr.
 
 ## Le problème
 

@@ -20,7 +20,7 @@ The same measurements, with every model tested so far:
 <picture><source media="(prefers-color-scheme: dark)" srcset="assets/promises-en-dark.svg"><img src="assets/promises-en-light.svg" alt="Faster, word after word. Same model, same quality. One setting: --silk." width="520"></picture>
 </p>
 
-**Good to know.** Every speed was measured on one AMD Strix Halo machine, one request at a time, with the published version: 52 prompts for Qwen4, 64 for Mistral 5 Nano, where the official MTP runs at its best setting. No measurable loss of quality on 20,160 tokens of human text, checked on Qwen4 against the official llama.cpp. A second file for Qwen4 runs on the official llama.cpp with nothing to build: **+14% against the original MTP** (see the [benchmarks](docs/benchmarks.md#with-the-official-llamacpp)). Everything is in the [benchmarks](docs/benchmarks.md). SilkHead needs **Vulkan**: with CUDA or Metal, see [which file to take](docs/install.md#before-you-start).
+**Good to know.** Every speed was measured on one AMD Strix Halo machine, one request at a time, with the published version: 52 prompts for Qwen4, 64 for Mistral 5 Nano, where the official MTP runs at its best setting. No measurable loss of quality overall on 20,160 tokens of human text, checked on Qwen4 against the official llama.cpp; in French alone, a very small loss is possible. A second file for Qwen4 runs on the official llama.cpp with nothing to build: **+14% against the original MTP** (see the [benchmarks](docs/benchmarks.md#with-the-official-llamacpp)). Everything is in the [benchmarks](docs/benchmarks.md). SilkHead needs **Vulkan**: with CUDA or Metal, see [which file to take](docs/install.md#before-you-start).
 
 ## Supported models
 

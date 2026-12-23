@@ -108,7 +108,7 @@ SilkHead est comparé aux autres méthodes, à lecture égale, sur [sa propre pa
 
 ## Qualité
 
-- **La version publiée contre le llama.cpp officiel de même base** (Qwen4) : réglages coupés, 20 textes sur 20 identiques. Réglages allumés, la vraisemblance de textes humains change de −0,0011 nat par token [−0,0033 ; +0,0012], sur 20 160 tokens (anglais, français, code, JSON, écritures non latines). La limite, 0,01, a été écrite avant la mesure. Sur le français seul : +0,0062 [+0,0025 ; +0,0101], donc une légère perte en français n'est pas exclue.
+- **La version publiée contre le llama.cpp officiel de même base** (Qwen4) : réglages coupés, 20 textes sur 20 identiques. Réglages allumés, la vraisemblance de textes humains change de −0,0011 nat par token [−0,0033 ; +0,0012], sur 20 160 tokens (anglais, français, code, JSON, écritures non latines). La limite, 0,01, a été écrite avant la mesure. Sur le français seul : +0,0062 [+0,0025 ; +0,0101], une petite perte, dont le haut dépasse tout juste la limite. Les autres groupes n’en montrent pas.
 - **Un contrôle qui n'a rien tranché.** Nous avons aussi relu, à température 0, les textes écrits par SilkMTP, pour voir si le moteur officiel aurait écrit la même chose. Cela ne permet pas de conclure : le moteur officiel, relu par le même outil, s'écarte déjà de lui-même sur 3,9 % des tokens (MTP d'origine 3,4 %, SilkMTP 3,3 %).
 - **Quatre demandes, écritures non latines** (version de travail) : +0,0064 [−0,0014 ; +0,0146] sur 16 textes, pour le seul changement de méthode. La fourchette contient zéro mais dépasse la limite : une légère perte n'est pas exclue.
 - **Tirage au sort** : aucun biais trouvé sur un petit modèle dont les chances exactes sont connues, 84 000 à 88 000 tokens par passage.
